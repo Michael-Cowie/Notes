@@ -53,7 +53,13 @@ Let,
 f(x) = \sin(x) \cdot x^2
 ```
 
-Now, consider $\sin(x)$ as the width and $x^2$ as the height. Therefore $\sin(x) \cdot x^2 = \text{Area}$. Below is a visualization of what is occurring geometrically when introducing $dx$, from here we attempt to calculate the newly added area $df$.
+Now, 
+
+- $\sin(x)$ as the width
+- $x^2$ as the height
+- $\text{Area} = \sin(x) \cdot x^2$
+
+The crucial distinction here is that these variables are both dependent on $x$, so any increase in $x$  increases both outputs by their differential. Below is a visualization of what is occurring geometrically when introducing $dx$, from here we attempt to calculate the newly added area $df$.
 
 <div align='center'>
     <img src='../images/product_rule_visualized.gif' width='600'>
