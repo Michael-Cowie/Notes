@@ -331,7 +331,7 @@ In the definition of the derivative, $h$ represents a change in the input $x$. I
 f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
 ```
 
-For the derivative to exist, the limits from both directions must converge to the same finite value. In other words, the right-hand and left-hand derivatives must agree.
+**For the derivative to exist, the limits from both directions must converge to the same finite value**. In other words, the right-hand and left-hand derivatives must agree.
 
 ```math
 \lim_{h\to0^+}\frac{f(x+h)-f(x)}{h}
@@ -416,6 +416,42 @@ f'(x)=\lim_{h\to0}
 
 Geometrically, the secant lines approach the same tangent line as the nearby point gets closer to the fixed point, regardless of which side it approaches from. Consequently, both approaches converge to the same limiting gradient. It is important to understand that we are not calculating two different derivatives. We are approaching the same point from two different directions to establish whether a single, well-defined derivative exists there.
 
+
+
+### Demonstrating the Derivative from Both Sides
+
+Consider the function $y=x^2$. To establish that its derivative exists, we must show that the difference quotient approaches the same value from both the left and right.
+
+Approaching from the right, where $h\to0^+$
+
+```math
+\begin{aligned}
+f'_+(x)
+&=\lim_{h\to0^+}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0^+}\frac{(x+h)^2-x^2}{h}\\
+&=\lim_{h\to0^+}(2x+h)\\
+&=2x
+\end{aligned}
+```
+
+Approaching from the left, where $h\to0^-$
+
+```math
+\begin{aligned}
+f'_-(x)
+&=\lim_{h\to0^-}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0^-}\frac{(x+h)^2-x^2}{h}\\
+&=\lim_{h\to0^-}(2x+h)\\
+&=2x
+\end{aligned}
+```
+
+Both one-sided limits converge to the same value, $2x$. Therefore, the derivative exists for all real values of $x$, and we can conclude that:
+
+```math
+\boxed{\frac{dy}{dx}=2x}
+```
+
 ### How This Relates To The Circle
 
 Consider the equation of a circle,
@@ -463,40 +499,6 @@ Reversing the direction:
 ```
 
 The gradient is unchanged.
-
-### Demonstrating the Derivative from Both Sides
-
-Consider the function $y=x^2$. To establish that its derivative exists, we must show that the difference quotient approaches the same value from both the left and right.
-
-Approaching from the right, where $h\to0^+$
-
-```math
-\begin{aligned}
-f'_+(x)
-&=\lim_{h\to0^+}\frac{f(x+h)-f(x)}{h}\\
-&=\lim_{h\to0^+}\frac{(x+h)^2-x^2}{h}\\
-&=\lim_{h\to0^+}(2x+h)\\
-&=2x
-\end{aligned}
-```
-
-Approaching from the left, where $h\to0^-$
-
-```math
-\begin{aligned}
-f'_-(x)
-&=\lim_{h\to0^-}\frac{f(x+h)-f(x)}{h}\\
-&=\lim_{h\to0^-}\frac{(x+h)^2-x^2}{h}\\
-&=\lim_{h\to0^-}(2x+h)\\
-&=2x
-\end{aligned}
-```
-
-Both one-sided limits converge to the same value, $2x$. Therefore, the derivative exists for all real values of $x$, and we can conclude that:
-
-```math
-\boxed{\frac{dy}{dx}=2x}
-```
 
 ### Demonstrating When the Derivative Does Not Exist
 
