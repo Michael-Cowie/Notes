@@ -10,11 +10,9 @@ When studying integration, it is common to encounter expressions such as,
 \int dy = \int 2x\,dx
 ```
 
-This notation can initially appear confusing because the original differential equation may have been obtained by differentiating both sides with respect to $x$. Consequently, it is reasonable to question why the left-hand side is subsequently described as being integrated with respect to $y$, while the right-hand side is integrated with respect to $x$.
+This notation can initially appear confusing because the original differential equation may have been obtained by differentiating both sides with respect to $x$. Consequently, it is reasonable to question why the left-hand side is described as being integrated with respect to $y$, while the right-hand side is integrated with respect to $x$.
 
-To understand this notation, it is necessary to establish what a differential represents, what it means to integrate with respect to a particular variable, and how differential notation relates to the derivative.
-
-A differential describes an infinitesimal change in a variable. More formally, if $y$ is a differentiable function of $x$, its differential is defined by,
+To understand this notation, it is necessary to establish what a differential represents, what it means to integrate with respect to a particular variable, and how differential notation relates to the derivative. A differential describes an infinitesimal change in a variable. More formally, if $y$ is a differentiable function of $x$, its differential is defined by,
 
 ```math
 dy = \frac{dy}{dx}\,dx
@@ -30,9 +28,7 @@ Before examining the integration of differentials, it is important to understand
 \int 2x\,dx
 ```
 
-Here, $x$ is the integration variable, and $dx$ indicates that we are integrating with respect to $x$. We seek a function whose derivative with respect to $x$ is $2x$.
-
-Therefore,
+Here, $x$ is the integration variable, and $dx$ indicates that we are integrating with respect to $x$. We seek a function whose derivative with respect to $x$ is $2x$. Therefore,
 
 ```math
 \int 2x\,dx = x^2+C
@@ -44,9 +40,7 @@ The same principle applies when integrating with respect to another variable. Fo
 \int 2y\,dy = y^2+C
 ```
 
-Here, $y$ is the integration variable, and we seek a function whose derivative with respect to $y$ is $2y$.
-
-The integration variable is identified by the differential appearing at the end of the integral. For example, consider the following expressions,
+Here, $y$ is the integration variable, and we seek a function whose derivative with respect to $y$ is $2y$. The integration variable is identified by the differential appearing at the end of the integral. For example, consider the following expressions,
 
 ```math
 \int 2x\,dx=x^2+C
@@ -56,9 +50,7 @@ The integration variable is identified by the differential appearing at the end 
 \int 2y\,dy=y^2+C
 ```
 
-Both integrals follow the same integration principles, but the variable with respect to which integration occurs determines the resulting antiderivative.
-
-The differential $dx$ identifies $x$ as the integration variable, while $dy$ identifies $y$ as the integration variable. In the context of a definite integral, the differential also forms part of the description of the infinitesimal intervals over which the function is accumulated.
+Both integrals follow the same integration principles, but the variable with respect to which integration occurs determines the resulting antiderivative. The differential $dx$ identifies $x$ as the integration variable, while $dy$ identifies $y$ as the integration variable. In the context of a definite integral, the differential also forms part of the description of the infinitesimal intervals over which the function is accumulated.
 
 More generally, the relationship between differentiation and integration can be expressed as,
 
@@ -94,17 +86,13 @@ By rearranging this expression, we obtain,
 dy=2x\,dx
 ```
 
-This rearrangement follows directly from the definition of a differential. Since $y$ is a function of $x$, its differential is defined as the derivative of $y$ with respect to $x$, multiplied by the differential of $x$.
-
-Consequently,
+This rearrangement follows directly from the definition of a differential. Since $y$ is a function of $x$, its differential is defined as the derivative of $y$ with respect to $x$, multiplied by the differential of $x$. Consequently,
 
 ```math
 dy=\frac{dy}{dx}\,dx
 ```
 
-This relationship is particularly important when integrating differentials because it allows us to express a differential entirely in terms of the original integration variable.
-
-For example, consider integrating $dy$. Since $y$ is a function of $x$, we can substitute its differential definition,
+This relationship is particularly important when integrating differentials because it allows us to express a differential entirely in terms of the original integration variable. For example, consider integrating $dy$. Since $y$ is a function of $x$, we can substitute its differential definition,
 
 ```math
 \int dy = \int \frac{dy}{dx}\,dx
@@ -146,9 +134,7 @@ A common teaching approach is to express the integration of both sides as,
 \int dy=\int 2x\,dx
 ```
 
-This is frequently explained by saying that the left-hand side is integrated with respect to $y$, while the right-hand side is integrated with respect to $x$. Since the integral of $1$ with respect to $y$ is $y$, the left-hand side becomes $y$, while the right-hand side becomes $x^2$.
-
-The resulting expression is,
+This is frequently explained by saying that the left-hand side is integrated with respect to $y$, while the right-hand side is integrated with respect to $x$. Since the integral of $1$ with respect to $y$ is $y$, the left-hand side becomes $y$, while the right-hand side becomes $x^2$. The resulting expression is,
 
 ```math
 y=x^2+C
@@ -246,3 +232,133 @@ Consequently, integrating $dy$ can be understood as integrating the derivative o
 This explains why integrating a differential recovers the original function, up to an arbitrary constant.
 
 Although it is common to describe $\int dy$ as integrating $1$ with respect to $y$, this explanation alone can conceal the underlying relationship between the dependent and independent variables. In the context of a differential equation, the more explicit interpretation demonstrates that the integration is consistent with the original differentiation.
+
+# Integration of Separated Variables
+
+The integration of differentials becomes particularly important when solving differential equations using a technique known as separation of variables. Consider the differential equation describing proportional growth,
+
+```math
+\frac{dy}{dt}=ky
+```
+
+Here, $y$ is a function of $t$, meaning that the value of $y$ depends on time. We want to rearrange the equation so that all expressions involving $y$ appear on one side, while expressions involving $t$ appear on the other. Dividing both sides by $y$ gives,
+
+```math
+\frac{1}{y}\frac{dy}{dt}=k
+```
+
+We can then express the equation in differential form by integrating both sides by $dt$,
+
+```math
+\frac{1}{y}\,dy=k\,dt
+```
+
+This is where the notation can initially appear confusing. We have an expression involving $\frac{1}{y}\,dy$ on the left and $k\,dt$ on the right. Since $y$ is a function of $t$, it is reasonable to question why we are integrating the left-hand side with respect to $y$, while integrating the right-hand side with respect to $t$. To understand this, we can return to the chain rule and consider where the expression $\frac{1}{y}\frac{dy}{dt}$ originally came from. Recall that differentiating the natural logarithm of a function requires the chain rule. If we differentiate $\ln|y|$ with respect to $t$, we obtain,
+
+```math
+\frac{d}{dt}\left(\ln|y|\right)
+=
+\frac{1}{y}\frac{dy}{dt}
+```
+
+We can understand this relationship by following the dependency of the variables. Since $y$ is a function of $t$, and the natural logarithm is a function of $y$, we have the chain,
+
+```math
+t\longrightarrow y\longrightarrow \ln|y|
+```
+
+The chain rule tells us that the overall rate of change of $\ln|y|$ with respect to $t$ is the product of the two individual rates of change,
+
+```math
+\frac{d}{dt}\left(\ln|y|\right)
+=
+\frac{d}{dy}\left(\ln|y|\right)
+\cdot
+\frac{dy}{dt}
+```
+
+Since the derivative of the natural logarithm with respect to its argument is $1/y$, this produces the expression $\frac{1}{y}\frac{dy}{dt}$. This explains why the derivative $\frac{dy}{dt}$ appears in our original integral: it accounts for how $y$ changes as $t$ changes. We can now reverse this differentiation using integration. To make this connection more explicit, we can use a technique known as **u-substitution**. Let,
+
+```math
+u=y
+```
+
+Since $u$ is defined in terms of $y$, we can differentiate with respect to $y$ to obtain,
+
+```math
+\frac{du}{dy}=1
+```
+
+However, since $y$ is itself a function of $t$, we can apply the chain rule to determine how $u$ changes with respect to $t$,
+
+```math
+\frac{du}{dt}
+=
+\frac{du}{dy}\cdot\frac{dy}{dt}
+```
+
+Substituting $\frac{du}{dy}=1$ gives,
+
+```math
+\frac{du}{dt}
+=
+1\cdot\frac{dy}{dt}
+=
+\frac{dy}{dt}
+```
+
+Expressing this relationship in differential form gives,
+
+```math
+du=\frac{dy}{dt}\,dt
+```
+
+This demonstrates that defining $u=y$ allows us to replace the derivative $\frac{dy}{dt}$ together with $dt$ by the differential $du$. We can therefore rewrite our original integral entirely in terms of $u$. Using differential notation, we can rearrange this relationship to obtain,
+
+```math
+du=\frac{dy}{dt}\,dt
+```
+
+We can now return to the original integral and substitute $u=y$ and $du=\frac{dy}{dt}\,dt$,
+
+```math
+\int \frac{1}{y}\frac{dy}{dt}\,dt
+=
+\int \frac{1}{u}\,du
+```
+
+We can evaluate this integral using the standard logarithmic integration rule,
+
+```math
+\int \frac{1}{u}\,du
+=
+\ln|u|+C
+```
+
+Finally, substituting $u=y$ back into the result gives,
+
+```math
+\boxed{
+\int \frac{1}{y}\frac{dy}{dt}\,dt
+=
+\ln|y|+C
+}
+```
+
+Notice that we have arrived at the same result that we would obtain by differentiating $\ln|y|$ with respect to $t$ and then reversing the differentiation. This is not a coincidence. U-substitution is effectively the reverse application of the chain rule. We can now return to our original differential equation. Integrating both sides with respect to $t$ gives,
+
+```math
+\int \frac{1}{y}\frac{dy}{dt}\,dt
+=
+\int k\,dt
+```
+
+Evaluating both integrals,
+
+```math
+\ln|y|=kt+C
+```
+
+The important observation is that we are not treating $y$ and $t$ as unrelated variables. The expression $\frac{dy}{dt}$ describes the rate at which $y$ changes with respect to $t$, while u-substitution allows us to replace the combination $\frac{dy}{dt}\,dt$ with the differential $du$, where $u=y$. This transforms an integral expressed in terms of $t$ into an equivalent integral expressed in terms of $y$.
+
+This is the underlying reasoning behind separation of variables. We use the relationship between the dependent and independent variables to rewrite the differential equation into a form that can be integrated using familiar integration rules.

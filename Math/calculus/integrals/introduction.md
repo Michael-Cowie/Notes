@@ -16,13 +16,23 @@ To formalise this idea, consider a function $f(x)$ defined on an interval $[a, b
 \Delta x = \frac{b - a}{n}
 ```
 
-On each subinterval, a sample point $x^\ast_i$ is chosen, producing a rectangle of height $f(x^\ast_i)$ and width $\Delta x$. The area of this rectangle is $f(x^\ast_i) \Delta x$, where $x_i^\ast$ is a sample point in the $i$-th subinterval, it's the $x$-coordinate associated with the $i$-th interval. This the asterisk means that the same point on each subinterval is the same because you could choose,
+<div align='center'>
+    <img src='./images/36.png' width=500>
+</div>
 
-1. The left endpoint underestimates the area.
-2. The right endpoint overestimate the area.
-3. Midpoints are often closer.
+On each subinterval, a sample point $x^\ast_i$ is chosen, producing a rectangle of height $f(x^\ast_i)$ and width $\Delta x$. The area of this rectangle is $f(x^\ast_i) \Delta x$, where $x_i^\ast$ is a sample point in the $i$-th subinterval, it's the $x$-coordinate associated with the $i$-th interval. The asterisk means that the same point on each subinterval is the same because you could choose,
 
-However, the remarkable fact is that although these choices give different finite sums, they all converge to the same limit for continuous functions. Summing over all subintervals produces a finite approximation.
+1. The left endpoint, which underestimates the area.
+2. The right endpoint, which overestimates the area.
+3. A midpoint, which is generally a closer approximation.
+
+The important distinction is that the midpoint determines the height of the rectangle, not its width or horizontal position. So if the midpoint is chosen, each width will be $\frac{\Delta x}{2}$ on each side of the midpoint.
+
+<div align='center'>
+    <img src='./images/37.png' width=800>
+</div>
+
+However, the remarkable fact is that although these choices give different finite sums, **they all converge to the same limit for continuous functions**. Summing over all subintervals produces a finite approximation.
 
 ```math
 S_n = \sum_{i=1}^n f(x_i^\ast) \Delta x
@@ -41,10 +51,10 @@ S_1, S_2, S_3, ...
 Each term refines the previous one by using more, thinner rectangles. The idea of integration is then expressed through a limiting process. If these approximations approach a stable value as $n$ increases without bound, **that value is defined to be the integral**. Thus, integration means **take increasingly finer finite approximations to the area, and define the integral to be the number those approximations approach.**
 
 ```math
-\int_a^b f(x) dx = \lim_{n \to \infty} S_n
+\int_a^b f(x) \ dx = \lim_{n \to \infty} S_n
 ```
 
-In this sense, integration is the process of replacing a complicated geometric quantity with a limit of increasingly refined finite sums. The integral is not one infinite sum, but rather the limiting value of an infinite sequence of finite approximations, much in the same way that constants such as $e$ are defined through limits like,
+In this sense, integration is the process of replacing a complicated geometric quantity with a limit of increasingly refined finite sums. The integral is not one infinite sum, but rather the limiting value of an infinite sequence of finite approximations, much in the same way that constants such as $e$ are defined through limitlike,
 
 ```math
 e = \lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n
@@ -81,25 +91,28 @@ The presence of Riemann sums in the definition is often contrasted with their ab
 S_n = \sum_{i=1}^n f(x_i^\ast) \Delta x
 ```
 
-followed by algebraic simplification and passage to the limit $n \to \infty$. Even for simple functions, this process can involve substantial computation. There are the definitions (limit of difference quotient, limit of Riemann sum) and then there are practical methods that are much faster. Not every continuous function has an antiderivative describable in terms of elementary functions. The Riemann sum is the definition of an antiderivative in those cases, there are also other kinds of integration that aren't described in terms of the Riemann sum.
+followed by algebraic simplification and passage to the limit $n \to \infty$. Even for simple functions, this process can involve substantial computation. **There are the definitions (limit of difference quotient, limit of Riemann sum) and then there are practical methods that are much faster**. Not every continuous function has an antiderivative that can be expressed in terms of elementary functions. This does not change the definition of the definite integral, when the Riemann integral exists, it is still defined through the limit of Riemann sums. An antiderivative is a separate object, it is a function whose derivative equals the integrand. The Fundamental Theorem of Calculus connects these two objects when its hypotheses are satisfied.
 
-The Fundamental Theorem of Calculus replaces this limiting procedure with a structurally simpler operation, if an antiderivative $F$ of $f$ is known, the value of the integral is determined entirely by evaluating $F$ at the endpoints. In this way, theorem does not redefine the integral, but provides a method of computation that avoids direct engagement with the limiting construction that defines it.
+The Fundamental Theorem of Calculus replaces this limiting procedure with a structurally simpler operation, if an antiderivative $F$ of $f$ is known, the value of the integral is determined entirely by evaluating $F$ at the upper and lower bounds. In this way, the Fundamental Theorem of Calculus **does not redefine the integral, but provides a method of computation that avoids direct engagement with the limiting construction that defines it**.
 
-**This separation explains why Riemann sums appear frequently in definitions and theoretical discussions, while antiderivatives dominate practical evaluation**. The Riemann sum establishes the meaning of integration as accumulation, while the Fundamental Theorem reveals that, under appropriate conditions, this accumulation can be expressed in terms of boundary values of a derivative-related function.
+This separation explains why Riemann sums appear frequently in definitions and theoretical discussions, **while antiderivatives dominate practical evaluation**. The Riemann sum establishes the meaning of integration as accumulation, while the Fundamental Theorem reveals that, under appropriate conditions, this accumulation can be expressed in terms of boundary values of a derivative-related function.
 
 <div align='center'>
     <h1> Connecting Accumulation and Differentiation  </h1>
 </div>
 
-Suppose we have a particle. Physicists and engineers often use particles in thought experiments like this because a particle is an idealised object that has mass but is treated as having no physical size or dimensions. This simplifies the problem by allowing us to focus on its motion.
-
-Suppose the particle is travelling at a constant velocity of $2\,\frac{m}{s}$ for $8$ seconds.
+Suppose we have a particle that is travelling at a constant velocity of $2\,\frac{m}{s}$ for $8$ seconds.
 
 <div align='center'>
     <img src='./images/12.png' width=600>
 </div>
 
-What is the displacement after $8$ seconds? We can solve this problem simply by considering the units. Displacement is calculated by multiplying velocity by time,
+<div align='center'>
+What is the displacement after $8$ seconds?
+<br><br>
+</div>
+
+We can solve this problem simply by considering the units. Displacement is calculated by multiplying velocity by time,
 
 ```math
 2\,\frac{m}{s}\times 8\,s
@@ -107,7 +120,11 @@ What is the displacement after $8$ seconds? We can solve this problem simply by 
 =16\,m
 ```
 
-As it turns out, **the signed area beneath a velocity-time graph represents displacement**. This relationship also appears in many other areas of mathematics and science, such as electrical charge accumulated from current, population growth accumulated from a growth rate, and energy transferred through power over time.
+As it turns out, **the signed area beneath a velocity-time graph represents displacement**. This relationship also appears in many other areas of mathematics and science, such as 
+
+- Electrical charge accumulated from current
+- Population growth accumulated from a growth rate
+- Energy transferred through power over time.
 
 The key is to understand the units. Multiplying the units on the vertical axis by the units on the horizontal axis gives us the resulting unit.
 
@@ -154,9 +171,7 @@ Although this provides a reasonable estimate, each rectangle fits the curve impe
     <img src='./images/17.png' width=600>
 </div>
 
-The key idea is to make the width of each rectangle, $\Delta t$, progressively smaller, much like the process used when defining a derivative. As we increase the number of rectangles, each rectangle becomes narrower, allowing our approximation to follow the curve more closely. In the limit, as $\Delta t$ approaches zero, the sum of these rectangles approaches the exact area beneath the curve.
-
-This limiting process introduces the idea of a differential. Rather than using a finite interval $\Delta t$, we use the differential $dt$ to represent an infinitesimally small change in our independent variable. In this example, our independent variable is $t$, rather than $x$, so we use $dt$ instead of $dx$.
+The key idea is to make the width of each rectangle, $\Delta t$, progressively smaller, much like the process used when defining a derivative. As we increase the number of rectangles, each rectangle becomes narrower, allowing our approximation to follow the curve more closely. In the limit, as $\Delta t$ approaches zero, the sum of these rectangles approaches the exact area beneath the curve. This limiting process introduces the idea of a differential. Rather than using a finite interval $\Delta t$, we use the differential $dt$ to represent an infinitesimally small change in our independent variable. In this example, our independent variable is $t$, rather than $x$, so we use $dt$ instead of $dx$.
 
 Adding together an increasingly large number of rectangles would be impractical. Fortunately, calculus introduces a new symbol, resembling an elongated $S$, to represent continuous summation,
 
@@ -191,10 +206,10 @@ We are now going to introduce a function $A(t)$, which represents the area accum
 ```
 
 <div align='center'>
-    <img src='./images/19.png' width=600>
+    <img src='./images/38.png' width=600>
 </div>
 
-We use the approximation symbol because the rectangular area does not perfectly match the area beneath the curve. However, this approximation becomes increasingly accurate as $\Delta t$ becomes smaller.
+We use the approximation symbol because the rectangular area does not perfectly match the area beneath the curve between $x=t$ and $x=t+\Delta t$ However, this approximation becomes increasingly accurate as $\Delta t$ becomes smaller.
 
 We can divide both sides by $\Delta t$ to obtain,
 
@@ -214,12 +229,18 @@ Taking the limit as $\Delta t$ approaches zero means that our approximation beco
 \begin{aligned}
 \lim_{\Delta t\to 0}
 \frac{A(t+\Delta t)-A(t)}{\Delta t}
-&=f(t)\\
+&=\lim_{\Delta t\to 0}f(t)\\
 \frac{dA}{dt}&=f(t)
 \end{aligned}
 ```
 
-This is a crucial result because it establishes that **the derivative of our accumulated area function is the original function $f(t)$**. In other words, differentiation tells us the rate at which our accumulated area is changing, while integration allows us to recover the accumulated quantity. We can express this relationship as,
+This is a crucial result because it establishes that **the derivative of our accumulated area function is the original function $f(t)$**. In other words, differentiation tells us the rate at which our accumulated area is changing, while integration allows us to recover the accumulated quantity. Here, $f(t) = t^2 + 1$. 
+
+<div align='center'>
+    <img src='./images/39.png' width=600>
+</div>
+
+We can express this relationship as,
 
 ```math
 \begin{aligned}
@@ -228,9 +249,7 @@ A(t)&=F(t)+C
 \end{aligned}
 ```
 
-We have therefore established that $A(t)$ is an antiderivative of $f(t)$. However, knowing its derivative does not automatically tell us where our accumulation begins. To establish this, we need to consider our chosen starting point.
-
-For our particle example, we have chosen to measure displacement from $t=0$. To calculate the area accumulated between $t=0$ and the current time $t$, we take the accumulated value at $t$ and subtract the accumulated value at our starting point, $t=0$. This gives us,
+We have therefore established that $A(t)$ is an antiderivative of $f(t)$. However, knowing its derivative does not automatically tell us where our accumulation begins. To establish this, we need to consider our chosen starting point. For our particle example, we have chosen to measure displacement from $t=0$. To calculate the area accumulated between $t=0$ and the current time $t$, we take the accumulated value at $t$ and subtract the accumulated value at our starting point, $t=0$. This gives us,
 
 ```math
 A(t)-A(0)
@@ -265,7 +284,7 @@ Substituting this value of $C$ back into our accumulation function gives,
 We can therefore express our accumulation function using a definite integral,
 
 ```math
-\boxed{A(t)=\int_0^t f(u)\,du}
+\boxed{A(t)=F(t)-F(0)=\int_0^t f(u)\,du}
 ```
 
 Here, $u$ is simply a dummy variable of integration. We use it instead of $t$ to distinguish the variable being integrated from the upper limit of the integral.
@@ -285,7 +304,7 @@ We now have an expression for the accumulated area between our starting point $t
 We can understand this as the total area accumulated from $t=0$ to $t=b$, minus the area accumulated from $t=0$ to $t=a$. Since both accumulated areas share the same starting point, subtracting them leaves only the area between $a$ and $b$.
 
 <div align='center'>
-    <img src='./images/24.png' width=600>
+    <img src='./images/24.png' width=800>
 </div>
 
 We can express this relationship mathematically as,
@@ -316,11 +335,16 @@ Consider a particle travelling at a constant velocity of $2\,\frac{m}{s}$. As ti
 
 ```math
 \begin{aligned}
-A'(t)&=f(t)=2\\
-A(t)&=\int 2\,dt\\
-&=2t + C
+\frac{dA}{dt}&=2\\
+\int \frac{dA}{dt}\,dt&=\int 2\,dt\\
+\int dA&=\int 2\,dt\\
+A(t)&=2t+C
 \end{aligned}
 ```
+
+<div align='center'>
+    <img src='./images/40.png' width=600>
+</div>
 
 We want to calculate the displacement between $t=0$ and $t=8$. We therefore set $t=0$ as the lower bound and $t=8$ as the upper bound, and write the antiderivative using bracket notation,
 
@@ -340,7 +364,7 @@ A&=2(8)-2(0)\\
 
 Therefore, after $8$ seconds, the particle has travelled $16$ metres.
 
-<div align='center'> <img src='./images/distance_accumulation_corrected_preserve_s_graph.gif' width=600> </div>
+<div align='center'> <img src='./images/distance_accumulation.gif' width=600> </div>
 
 This value is also the area of the rectangle beneath the velocity-time graph. Geometrically, the rectangle has a width of $8$ and a height of $2$, giving an area of $16$ square units on the graph. However, the axes are measured in $\text{m/s}$ and $\text{s}$, so each unit of area represents,
 
@@ -348,7 +372,6 @@ This value is also the area of the rectangle beneath the velocity-time graph. Ge
 (\text{m/s})\times\text{s}=\text{m}
 ```
 
-Keep in mind that this example starts at $t=0$, but we still explicitly evaluate both bounds when calculating the definite integral. This becomes particularly important when our lower bound is not zero.
 
 #### Particle Example 2
 
@@ -356,9 +379,10 @@ Consider a second example in which the particle travels with a linearly increasi
 
 ```math
 \begin{aligned}
-A'(t)&=f(t)=\frac{1}{4}t+2\\
-A(t)&=\int\left(\frac{1}{4}t+2\right)\,dt\\
-&=\frac{1}{8}t^2+2t + C
+\frac{dA}{dt}&=f(t)=\frac{1}{4}t+2\\
+\int\frac{dA}{dt}\,dt&=\int\left(\frac{1}{4}t+2\right)\,dt\\
+\int dA&=\int\left(\frac{1}{4}t+2\right)\,dt\\
+A(t)&=\frac{1}{8}t^2+2t+C
 \end{aligned}
 ```
 
@@ -445,6 +469,735 @@ The pink curve represents velocity, $v(t)=s'(t)$, while the black curve represen
 ```
 
 Therefore, even without knowing the equation of the velocity function, we can determine that the net signed area is $-5.72\,\text{m}$.
+
+
+<div align='center'>
+    <h1> Differentiation and Integration Are Different Constructions </h1>
+</div>
+
+A common source of confusion when learning integration is to approach it as though it were simply the difference quotient performed backwards. This is understandable because differentiation and integration are closely connected, and both involve limits. However, they begin with different mathematical questions and are defined through different limiting processes.
+
+- Differentiation asks how quickly a function changes at a particular point. 
+- Integration asks how much a quantity accumulates over an interval. 
+
+These are not the same question, and neither definition is obtained by reversing the other.
+
+### Differentiation - A Local Rate of Change
+
+Consider a function,
+
+```math
+y=x^2
+```
+
+To determine how quickly $y$ changes relative to $x$, we compare the function's values at two nearby inputs. We introduce a small change $h$ in the input and calculate the corresponding change in the output,
+
+```math
+\frac{f(x+h)-f(x)}{h}
+```
+
+The derivative is defined by taking the limit as the input separation approaches zero,
+
+```math
+\begin{aligned}
+f'(x)
+&=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
+&=\lim_{h\to0}(2x+h)\\
+&=2x
+\end{aligned}
+```
+
+The difference quotient compares nearby function values and divides their difference by the corresponding change in the input. Its limit gives the instantaneous rate of change at a point. The important point is that the derivative is local, it describes the behaviour of the function at a particular input.
+
+### Integration - Accumulation Over an Interval
+
+Integration begins with a different construction. Instead of comparing two nearby function values, we divide an interval into many small pieces and add the contribution from each piece.
+
+For a function $f(x)$, a typical contribution has the form,
+
+```math
+f(x_i^*)\Delta x
+```
+
+Here, $f(x_i^*)$ is the height of a rectangle and $\Delta x$ is its width. Adding the contributions gives a Riemann sum,
+
+```math
+S_n=\sum_{i=1}^{n}f(x_i^*)\Delta x
+```
+
+The definite integral is the limit of these sums as the partition becomes increasingly fine,
+
+```math
+\int_a^b f(x)\,dx
+=
+\lim_{n\to\infty}
+\sum_{i=1}^{n}f(x_i^*)\Delta x
+```
+
+The integral is therefore global over the interval, it combines contributions from across the interval into one accumulated quantity.
+
+### Both involve limits, but the limits do different jobs
+
+It is important not to confuse the fact that both definitions involve limits with the idea that they are the same process.
+
+| Differentiation | Integration |
+|---|---|
+| Compares nearby function values | Adds contributions across an interval |
+| Uses a difference quotient | Uses a sum of function values multiplied by widths |
+| Takes the separation $h$ towards zero | Takes the partition widths towards zero |
+| Finds an instantaneous rate of change | Finds an accumulated quantity |
+
+The difference quotient,
+
+```math
+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+```
+
+**does not become an integral by simply reversing its steps**. Integration has its own definition through Riemann sums. The connection between the two is established by the Fundamental Theorem of Calculus, after both constructions have been defined. This is why it is useful to learn accumulation independently of the difference quotient before studying how the two operations are connected.
+
+<div align='center'>
+    <h1> The Fundamental Theorem Connects the Two Constructions </h1>
+</div>
+
+We can now explain why differentiation and integration are related, despite being defined differently. Suppose $f(t)$ is a continuous function. Define a new function $A(t)$ that records the accumulated integral from a fixed starting point $a$ to a variable endpoint $t$,
+
+```math
+A(t)=\int_a^t f(u)\,du
+```
+
+The letter $u$ is a dummy variable of integration. The endpoint $t$ is allowed to vary, so $A(t)$ tells us how much has accumulated as the endpoint moves. Now increase the endpoint by a small amount $\Delta t$. The additional accumulation is,
+
+```math
+A(t+\Delta t)-A(t)
+=
+\int_t^{t+\Delta t}f(u)\,du
+```
+
+For a sufficiently small interval, this additional accumulation is approximately a rectangle with height $f(t)$ and width $\Delta t$,
+
+```math
+A(t+\Delta t)-A(t)\approx f(t)\Delta t
+```
+
+Divide by $\Delta t$,
+
+```math
+\frac{A(t+\Delta t)-A(t)}{\Delta t}\approx f(t)
+```
+
+As $\Delta t$ approaches zero, the approximation becomes exact. The left-hand side becomes the difference quotient for $A(t)$,
+
+```math
+\begin{aligned}
+A'(t)
+&=\lim_{\Delta t\to0}
+\frac{A(t+\Delta t)-A(t)}{\Delta t}\\
+&=f(t)
+\end{aligned}
+```
+
+This is the key connection, **the derivative of an accumulation function is the function being accumulated.**
+
+<div align='center'>
+    <img src='./images/34.png' width=800>
+</div>
+
+Notice what happened. **We did not define integration by reversing the difference quotient**. We first defined accumulation using Riemann sums. We then used the difference quotient to investigate how the accumulated quantity changes when its endpoint moves. The result is that the derivative of the accumulation function recovers the original integrand. This is the first part of the Fundamental Theorem of Calculus.
+
+The other part tells us that if $F'(x)=f(x)$, then the accumulated quantity between two endpoints can be calculated from the difference in the antiderivative,
+
+```math
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)}
+```
+
+The theorem connects two independently defined ideas. 
+
+- Accumulation through integration
+- Instantaneous change through differentiation. 
+  
+It does not make their definitions identical!
+
+
+<div align='center'>
+    <h1> Differentiation and Integration. The Variables Matter </h1>
+</div>
+
+The relationship between differentiation and integration can become confusing when the dependent variable appears as the integration variable. To understand why, we need to distinguish between differentiating an expression with respect to $x$, integrating with respect to $x$, and integrating directly with respect to $y$. These operations are related, but their notation describes different mathematical questions.
+
+Consider the function,
+
+```math
+y=x^2
+```
+
+Here, $y$ is a function of $x$. We can make this dependence explicit by writing $y=y(x)$. When we differentiate the equation with respect to $x$, we apply the same derivative operator to both sides,
+
+```math
+\frac{d}{dx}(y)=\frac{d}{dx}(x^2)
+```
+
+Since $y$ depends on $x$, the derivative of the left-hand side is not $1$. It is,
+
+```math
+\boxed{\frac{dy}{dx}=2x}
+```
+
+The expression $\frac{d}{dx}(y)$ means, how does the value of $y$ change as $x$ changes? We are differentiating the dependent variable $y$ with respect to the independent variable $x$. We are not differentiating $y$ with respect to itself. This is different from differentiating the expression $y$ with respect to $y$,
+
+```math
+\frac{d}{dy}(y)=1
+```
+
+The distinction is the variable written underneath the derivative. The expression being differentiated may look identical, but the result depends on which variable is changing.
+
+### Integrating the Differential Relationship
+
+We have established that,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+In differential notation, we can express the corresponding change in $y$ as,
+
+```math
+dy=2x\,dx
+```
+
+This equation is particularly important because it relates the change in $y$ directly to the change in $x$. It gives us two ways to **describe the same change**:
+
+- Directly as a change in $y$
+- As the change produced when $x$ moves and $y$ responds.
+
+To understand why we can integrate with respect to either variable, it helps to consider what integration is actually doing. Integration accumulates many small contributions over an interval. In this case, we can accumulate the changes in $y$ directly, or we can accumulate those same changes by following how $x$ moves. Remember that we started with the relationship,
+
+```math
+y=x^2
+```
+
+Here, $y$ is not a separate, unrelated variable. Its value is determined by $x$. Whenever $x$ changes, $y$ changes according to the relationship $y=x^2$. For example, when $x$ moves from $0$ to $1$, $y$ also moves from $0$ to $1$. We can describe this total change directly through $y$ by accumulating each small change in $y$,
+
+```math
+\int_0^1 1\,dy=1
+```
+
+Why is the integrand $1$? Because we are simply adding up the changes in $y$. Each small contribution is $1\cdot dy$. We are not measuring how quickly $y$ changes with respect to $x$; we are accumulating the changes in $y$ itself. Alternatively, we can accumulate those same changes by following how $x$ moves. We know that,
+
+```math
+dy=2x\,dx
+```
+
+Therefore, each small contribution to the change in $y$ can also be expressed as $2x\,dx$. Accumulating these contributions gives,
+
+```math
+\int_0^1 2x\,dx=1
+```
+
+**Both integrals describe the same total change in $y$**. The difference is how we express that accumulation.
+
+- One accumulates changes directly through $y$
+- The other accumulates them through $x$.
+
+This is the reason we can integrate with respect to $y$, even though we originally differentiated with respect to $x$. **The variable of integration does not have to be the independent variable in the original relationship.** Because $y$ changes in response to $x$, we can describe its accumulated change using either variable, provided we use the corresponding differential relationship.
+
+We can now integrate our original differential relationship,
+
+```math
+\int dy=\int 2x\,dx
+```
+
+The left-hand side can be written more explicitly as,
+
+```math
+\int 1\,dy
+```
+
+Why is the integrand $1$? Because $dy$ identifies the variable with respect to which we are integrating. The expression $\int dy$ is shorthand for accumulating the constant contribution $1$ as $y$ varies. Its antiderivative is therefore,
+
+```math
+\int dy=\int 1\,dy=y+C_1
+```
+
+On the right-hand side, we accumulate the expression $2x$ as $x$ varies,
+
+```math
+\int 2x\,dx=x^2+C_2
+```
+
+Equating the results gives,
+
+```math
+\begin{aligned}
+y+C_1&=x^2+C_2\\
+y&=x^2+C
+\end{aligned}
+```
+
+We have recovered the original relationship, up to an arbitrary constant. The constants can be combined into one constant because only their difference matters. The important thing to understand is that **integrating with respect to $y$ gives us the variable $y$ back, but it does not remove the relationship between $y$ and $x$.** The $y$ we obtain is still the same dependent variable whose value is determined by $x$.
+
+Notice that the left-hand integral gives us $y$, because we accumulated changes directly in $y$. The right-hand integral gives us $x^2$, because we accumulated those same changes through $x$. **Although we used different variables to express the integration, we have recovered the relationship between the original dependent and independent variables.** We have not created a new, unrelated variable or changed the original relationship.
+
+Consequently, we can differentiate our recovered equation with respect to $x$ and obtain the original rate of change,
+
+```math
+\frac{d}{dx}(y)=\frac{d}{dx}(x^2+C)
+```
+
+```math
+\boxed{\frac{dy}{dx}=2x}
+```
+
+This is why there is no contradiction. Integrating $1$ with respect to $y$ gives us $y$, while differentiating that same $y$ with respect to $x$ tells us how it changes as $x$ changes. **The operations use different variables, but the original relationship $y=y(x)$ connects them.**
+
+<div align='center'>
+    <img src='./images/35.png' width=800>
+</div>
+
+### Why These Two Integrals Give the Same Accumulation
+
+The equality,
+
+```math
+\int dy=\int 2x\,dx
+```
+
+is not a claim that the two integrals have identical integrands or use the same horizontal variable. It follows from the differential relationship $dy=2x\,dx$. Each side describes the same corresponding changes, but measures the accumulation using a different variable. For a definite integral, the relationship is especially clear. Let $y=x^2$ and allow $x$ to move from $0$ to $1$. The corresponding values of $y$ move from $0$ to $1$. Therefore,
+
+```math
+\begin{aligned}
+\int_{x=0}^{x=1}2x\,dx
+&=\int_{y=0}^{y=1}1\,dy\\
+&=1
+\end{aligned}
+```
+
+- On the left, we accumulate the values of $2x$ as $x$ moves from $0$ to $1$. 
+- On the right, we accumulate the constant value $1$ as $y$ moves from $0$ to $1$. 
+  
+The accumulated values are equal because $dy=2x\,dx$ describes the same differential changes.
+
+The two integrals can also be understood as areas under two different integrand graphs. The left graph is $f(x)=2x$, with $x$ on the horizontal axis. The right graph is $g(y)=1$, with $y$ on the horizontal axis. The left region is triangular and the right region is rectangular, but both have area $1$.
+
+This is the important point, **the integration variable determines how the accumulation is measured, and changing that variable requires the integrand and limits to change consistently.** The accumulated quantity remains the same.
+
+<div align='center'>
+    <img src='./images/33.png' width='900'>
+</div>
+
+### Differentiation and Integration Are Inverse Operations — With the Variable Specified
+
+It is common to say that differentiation and integration are inverse operations. This is true, but the statement must be read with the integration variable made explicit. Starting from,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+integrating with respect to the original independent variable $x$ gives,
+
+```math
+\int\frac{dy}{dx}\,dx=y+C
+```
+
+This is the direct inverse relationship, we differentiate $y$ with respect to $x$, then integrate that rate of change with respect to $x$ to recover $y$, up to a constant. We can express the same accumulation by changing the variable from $x$ to $y$,
+
+```math
+\int\frac{dy}{dx}\,dx
+=
+\int 1\,dy
+=
+y+C
+```
+
+The second form uses the differential relationship $dy=\frac{dy}{dx}\,dx$. It does not mean that we have arbitrarily replaced $dx$ with $dy$. The change of variable is valid because the derivative tells us how the $y$-interval corresponds to the $x$-interval. For a definite integral, this relationship is written with the limits transformed as well,
+
+```math
+\int_{x=a}^{x=b}\frac{dy}{dx}\,dx
+=
+\int_{y(a)}^{y(b)}1\,dy
+=
+y(b)-y(a)
+```
+
+- The first integral accumulates the rate of change of $y$ with respect to $x$ over the $x$-interval.
+- The second accumulates the constant function $1$ over the corresponding $y$-interval. 
+  
+**Both give the net change in $y$**.
+
+It is worth distinguishing this from the expression $\int 1\,dy$ considered on its own. That integral asks for an antiderivative with respect to $y$, so its answer is $y+C$. When $y$ is itself a function of $x$, the resulting expression can then be viewed as a function of $x$. Differentiating that composed function with respect to $x$ invokes the chain rule.
+
+### A Distinction Worth Remembering
+
+| Differentiation | Integration |
+|---|---|
+| Apply the same derivative operator to both sides of an equation | Accumulate corresponding differential changes |
+| Investigate rates of change relative to a specified variable | Describe accumulation using a specified integration variable |
+| Uses the limit of a difference quotient | A definite integral is defined through sums and limits |
+| Produces an instantaneous rate of change | Produces an accumulated quantity or, for an indefinite integral, a family of antiderivatives |
+
+Differentiation and integration are connected, but they are not defined by simply reversing one another. Differentiation is defined through the difference quotient, while definite integration is defined through limits of sums. The Fundamental Theorem of Calculus establishes their inverse relationship under its conditions. **When differentiating an equation, we apply the same differentiation operator to both sides to investigate their rates of change relative to a common independent variable. When integrating a differential relationship, we accumulate corresponding changes, and we can describe that accumulation using whichever variable conveniently represents the progression.** This is not a contradiction between differentiation and integration. It is a consequence of the different mathematical questions they answer, and of the relationship between the variables involved.
+
+
+<div align='center'>
+    <h1> What Is Being Accumulated? </h1>
+</div>
+
+So far, we have mainly considered integrals such as,
+
+```math
+\int_a^b f(x)\,dx
+```
+
+It is easy to interpret this as area beneath the graph of $f(x)$. However, the more general interpretation is that **we are accumulating the contributions represented by the integrand over the variable specified by the differential**. The differential at the end of the integral is important. In,
+
+```math
+\int f(x)\,dx
+```
+
+we accumulate contributions as $x$ varies. In,
+
+```math
+\int g(t)\,dt
+```
+
+we accumulate contributions as $t$ varies. The letter is not important; what matters is the variable over which the contributions are measured. The integrand does not have to contain only that variable. For example, if $y$ is a function of $x$, then,
+
+```math
+\int \frac{1}{y(x)}\frac{dy}{dx}\,dx
+```
+
+is still an integral with respect to $x$. The integrand contains $y$, but $y$ depends on $x$. The integral accumulates the values of the entire expression as $x$ changes. This distinction between the integration variable and the variables appearing inside the integrand is essential when working with the chain rule and substitution. Consider the function,
+
+```math
+y=x^2+1
+```
+
+Its derivative is,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+The derivative tells us how quickly $y$ changes as $x$ changes. If $x$ moves through a small interval $\Delta x$, the corresponding change in $y$ is approximately,
+
+```math
+\Delta y\approx\frac{dy}{dx}\Delta x
+```
+
+In differential notation, this relationship is written,
+
+```math
+dy=\frac{dy}{dx}\,dx
+```
+
+This is useful because it lets us recognise the differential change in $y$ inside an integral originally written with respect to $x$. For example,
+
+```math
+\int \frac{dy}{dx}\,dx
+```
+
+accumulates the changes in $y$. For a definite integral,
+
+```math
+\int_a^b\frac{dy}{dx}\,dx=y(b)-y(a)
+```
+
+The accumulated result is the net change in the original function $y(x)$ between the two endpoints. However, consider a slightly different integral,
+
+```math
+\int \frac{1}{y}\frac{dy}{dx}\,dx
+```
+
+It is important not to discard the factor $1/y$. **The expression is not accumulating just $dy$**. It is accumulating each change in $y$ after weighting it by the reciprocal of the current value of $y$. To see this using the Riemann-sum interpretation, consider one small contribution,
+
+```math
+\begin{aligned}
+\frac{1}{y}\frac{dy}{dx}\Delta x
+&\approx \frac{1}{y}\Delta y\\
+&=\frac{\Delta y}{y}
+\end{aligned}
+```
+
+Thus, each rectangle in the original $x$-integral contributes approximately $\Delta y/y$. The complete integral accumulates all these weighted changes. This is the point at which we can change the variable used to describe the accumulation.
+
+<div align='center'>
+    <h1> Changing the Horizontal Variable </h1>
+</div>
+
+We have established that,
+
+```math
+\int_a^b\frac{1}{y(x)}\frac{dy}{dx}\,dx
+```
+
+accumulates weighted changes in $y$ while $x$ moves from $a$ to $b$. Because $y$ is a function of $x$, every value of $x$ corresponds to a value of $y$. If $y(x)$ is differentiable and monotonic over the interval, we can describe the same progression using $y$ as the horizontal variable instead.
+
+The substitution is,
+
+```math
+u=y(x)
+```
+
+Differentiating with respect to $x$ gives,
+
+```math
+\frac{du}{dx}=\frac{dy}{dx}
+```
+
+and therefore, in differential notation,
+
+```math
+du=\frac{dy}{dx}\,dx
+```
+
+The original integral becomes,
+
+```math
+\int_a^b\frac{1}{y(x)}\frac{dy}{dx}\,dx
+=
+\int_{y(a)}^{y(b)}\frac{1}{u}\,du
+```
+
+The bounds must change because the horizontal variable has changed. The original interval runs from $x=a$ to $x=b$. On the new horizontal axis, those same endpoints correspond to $u=y(a)$ and $u=y(b)$. The accumulated quantity has not changed. We have changed the variable used to measure the horizontal movement, and the integrand and bounds have changed accordingly.
+
+Let,
+
+```math
+y=x^2+1
+```
+
+Then,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+Consider the definite integral,
+
+```math
+\int_0^1\frac{1}{x^2+1}(2x)\,dx
+```
+
+The original horizontal variable is $x$. The integrand is,
+
+```math
+f(x)=\frac{2x}{x^2+1}
+```
+
+Now substitute,
+
+```math
+y=x^2+1
+```
+
+The corresponding differential is,
+
+```math
+dy=2x\,dx
+```
+
+We must also transform the limits. When $x=0$, $y=1$. When $x=1$, $y=2$. Therefore,
+
+```math
+\int_0^1\frac{2x}{x^2+1}\,dx
+=
+\int_1^2\frac{1}{y}\,dy
+```
+
+Both expressions represent the same accumulated quantity. Evaluating either one gives,
+
+```math
+\begin{aligned}
+\int_1^2\frac{1}{y}\,dy
+&=[\ln|y|]_1^2\\
+&=\ln2-\ln1\\
+&=\ln2
+\end{aligned}
+```
+
+<div align='center'>
+    <img src='./images/32.png' width='900'>
+</div>
+
+
+The important conceptual point is that the left-hand integral accumulates the expression $\frac{2x}{x^2+1}$ as $x$ moves from $0$ to $1$. The right-hand integral accumulates $\frac{1}{y}$ as $y$ moves from $1$ to $2$. The horizontal variable and the integrand's expression have changed, but the total accumulation is the same. **It is important to distinguish this integral from simply accumulating the change in $y$.** We know that,
+
+```math
+dy=\frac{dy}{dx}\,dx
+```
+
+This represents the actual differential change in $y$. However, our integral contains an additional factor of $\frac{1}{y}$,
+
+```math
+\int\frac{1}{y}\frac{dy}{dx}\,dx
+=
+\int\frac{1}{y}\,dy
+```
+
+This means that we are not simply accumulating the changes in $y$. Instead, we are multiplying each small change by its corresponding factor of $\frac{1}{y}$ before accumulating it. In other words, we are accumulating the **relative change in $y$** rather than its absolute change. This distinction explains why the result is different. Accumulating the original differential change gives us,
+
+```math
+\int dy=y+C
+```
+
+Whereas accumulating the relative change gives us,
+
+```math
+\int\frac{1}{y}\,dy=\ln|y|+C
+```
+
+Therefore, the shaded area in the left graph does not represent the accumulated change in $y$ itself. It represents the accumulated relative change in $y$, which gives us the change in $\ln|y|$. **The key distinction is that $dy$ represents the actual change in $y$, whereas $\frac{1}{y}dy$ represents that change relative to the current value of $y$.**
+
+<div align='center'>
+    <h1> Indefinite Integrals and Change of Variables </h1>
+</div>
+
+So far, we have used definite integrals to compare two descriptions of accumulation. Definite integrals have specified bounds, so when we change the horizontal variable, we must also transform the endpoints to correspond to the new variable. However, most integration exercises also involve indefinite integrals, which have no specified bounds. This raises an important question, **if we change the integration variable from $x$ to $y$, why do we not also need to change the integration limits?**
+
+
+### Changing the Variable in a Definite Integral
+
+Consider our original relationship,
+
+```math
+y=x^2+1
+```
+
+Differentiating with respect to $x$,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+In differential notation,
+
+```math
+dy=2x\,dx
+```
+
+Suppose we want to accumulate the changes in $y$ as $x$ moves from $0$ to $1$. We can express this accumulation using $x$ as the integration variable,
+
+```math
+\int_{x=0}^{x=1}2x\,dx
+```
+
+However, we can also describe the same accumulation directly through $y$. To do this, we must convert the integration limits into values of $y$.
+
+When $x=0$,
+
+```math
+y=0^2+1=1
+```
+
+When $x=1$,
+
+```math
+y=1^2+1=2
+```
+
+Therefore, the corresponding interval for $y$ is from $1$ to $2$. Using our differential relationship, we can express the same accumulation as,
+
+```math
+\begin{aligned}
+\int_{x=0}^{x=1}2x\,dx
+&=\int_{y=1}^{y=2}1\,dy\\
+&=1
+\end{aligned}
+```
+
+Notice that we have changed both the integration variable and the limits. This is necessary because the limits describe the endpoints along the horizontal axis. When we change that axis from $x$ to $y$, we must express those endpoints using the new variable.
+
+### Changing the Variable in an Indefinite Integral
+
+Now consider the original indefinite integral,
+
+```math
+\int\frac{1}{y}\frac{dy}{dx}\,dx
+```
+
+We can use the same differential relationship,
+
+```math
+dy=\frac{dy}{dx}\,dx
+```
+
+Substituting this into our integral gives,
+
+```math
+\int\frac{1}{y}\,dy
+```
+
+Notice that we have changed the integration variable from $x$ to $y$, just as we did with the definite integral. However, there is an important difference, **an indefinite integral has no specified endpoints.** We are not accumulating over a particular interval, such as $x=0$ to $x=1$. Instead, we are finding an antiderivative, a function whose derivative reproduces the original integrand. Consequently, there are no integration limits to convert. We can simply integrate,
+
+```math
+\begin{aligned}
+\int\frac{1}{y}\,dy
+&=\ln|y|+C
+\end{aligned}
+```
+
+Because $y$ is still a function of $x$, we express our final result in terms of the original relationship,
+
+```math
+\boxed{\ln|y(x)|+C}
+```
+
+We have not changed the original independent variable in the final answer. We have simply expressed the integration using $y$, then retained the relationship between $y$ and $x$.
+
+### How Do We Know the Two Forms Are Equivalent?
+
+The most direct way to verify an indefinite integral is to differentiate our proposed answer with respect to the original variable $x$.
+
+Take,
+
+```math
+F(x)=\ln|y(x)|
+```
+
+Since $y$ is a function of $x$, we must use the chain rule,
+
+```math
+\begin{aligned}
+F'(x)
+&=\frac{1}{y(x)}\frac{dy}{dx}\\
+&=\frac{1}{y}\frac{dy}{dx}
+\end{aligned}
+```
+
+We have recovered the original integrand. Therefore, $\ln|y(x)|$ is an antiderivative of $\frac{1}{y}\frac{dy}{dx}$. This is how we know that changing the integration variable has not changed the result. The differential relationship accounts for the change in variable, and the chain rule confirms that the resulting antiderivative is correct. If we subsequently want to calculate the accumulated value over a particular interval, we can introduce the limits and evaluate the antiderivative at the corresponding endpoints.
+
+For example, between $x=0$ and $x=1$,
+
+```math
+\begin{aligned}
+\int_0^1\frac{1}{y}\frac{dy}{dx}\,dx
+&=[\ln|y(x)|]_0^1\\
+&=\ln 2-\ln 1\\
+&=\ln 2
+\end{aligned}
+```
+
+Alternatively, we can change the definite integral to an integral with respect to $y$. Since $y$ changes from $1$ to $2$,
+
+```math
+\begin{aligned}
+\int_1^2\frac{1}{y}\,dy
+&=[\ln|y|]_1^2\\
+&=\ln 2-\ln 1\\
+&=\ln 2
+\end{aligned}
+```
+
+Both approaches give exactly the same accumulated value.
+
+### The Difference Between Definite and Indefinite Integration
+
+We can now distinguish between the two situations,
+
+- A **definite integral** calculates the accumulated value between specified endpoints. When we change the integration variable, we must also convert the limits to correspond to the new variable.
+- An **indefinite integral** finds a family of antiderivatives. Since there are no specified endpoints, there are no limits to convert. **We integrate using the new variable and express the result in terms of the original relationship**.
+
+It is important to remember that an indefinite integral is not itself a specific accumulated numerical value. It gives us a function that we can later evaluate at two endpoints to calculate the accumulated change over an interval. **The key idea is that changing the integration variable changes how we describe the accumulation, not the underlying relationship between the variables.** For definite integrals, we must transform the endpoints as well. For indefinite integrals, we find an antiderivative and can verify that it is correct by differentiating with respect to the original variable.
 
 <div align='center'>
 <h1>Including Negative Area in Integration</h1>

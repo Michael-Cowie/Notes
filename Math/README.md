@@ -80,3 +80,14 @@ Use this pattern:
 - Keep the text inside a normal `<p>` element so it retains ordinary paragraph spacing.
 - Do not use inline CSS for indentation, blockquotes, extra `<br>` tags, or spacer elements.
 - Continue with the next paragraph normally.
+
+## Centered Questions
+
+This will display a horizontally centered question and a new line character to give space for the next text.
+
+```html
+<div align='center'>
+Example Question?
+<br><br>
+</div>
+```
