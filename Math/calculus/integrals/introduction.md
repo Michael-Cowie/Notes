@@ -61,41 +61,98 @@ e = \lim_{n \to \infty} \left( 1 + \frac{1}{n} \right)^n
 ```
 
 <div align='center'>
-    <h1> Geometric Construction to Analytical Structure </h1>
+    <h1> Differentiation and Integration Are Different Constructions </h1>
 </div>
 
-Once the integral is defined in terms of Riemann sums, it becomes a precise mathematical object independent of any computational technique. At this stage, the integral is fundamentally geometric, it represents accumulated area constructured from arbitrarily fine partitions of an interval. No reference has yet been made to derivatives.
+A common source of confusion when learning integration is to approach it as though it were simply the difference quotient performed backwards. This is understandable because differentiation and integration are closely connected, and both involve limits. However, they begin with different mathematical questions and are defined through different limiting processes.
 
-Separately, differentiation is introduced as a measure of instantaneous change. The derivative is defined through the limit of a difference quotient,
+- Differentiation asks how quickly a function changes at a particular point. 
+- Integration asks how much a quantity accumulates over an interval. 
 
-```math
-f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
-```
+These are not the same question, and neither definition is obtained by reversing the other.
 
-which captures the behaviour of a function at a point rather than the accumulation of values across an interval. These two processes
+### Differentiation - A Local Rate of Change
 
-1. Accumulation 
-2. Rate of change 
-
-emerge from entirely different constructions and therefore have no immediate reason to expect any relationship between them. The connection between these ideas is established only after both have been defined independently. **The Fundamental Theorem of Calculus** states that if a function $f$ is continuous on $[a, b]$ and $F$ is any function satisfying $F'(x) = f(x)$, then
+Consider a function,
 
 ```math
-\int^b_a f(x) \ dx = F(b) - F(a)
+y=x^2
 ```
 
-**This result is not a definition, it is a theorem linking two independently constructued objects**. The limit of Riemann sums on one side and the evaluation of antiderivatives on the other side. Its significance lies in the fact that it translates a limiting process involving many geometric pieces into a boundary evaluation of a derivative-based object.
-
-The presence of Riemann sums in the definition is often contrasted with their absence in routine computation. This contrast is resolved by distinguishing between what is an integral *is* and how it is *computed*. The Riemann sum defines the integral by specifying it as a limiting accumulation of finite contributions. However evaluating this limit directly is rarely practical because it requires an explicit manipulation of sequences such as,
+To determine how quickly $y$ changes relative to $x$, we compare the function's values at two nearby inputs. We introduce a small change $h$ in the input and calculate the corresponding change in the output,
 
 ```math
-S_n = \sum_{i=1}^n f(x_i^\ast) \Delta x
+\frac{f(x+h)-f(x)}{h}
 ```
 
-followed by algebraic simplification and passage to the limit $n \to \infty$. Even for simple functions, this process can involve substantial computation. **There are the definitions (limit of difference quotient, limit of Riemann sum) and then there are practical methods that are much faster**. Not every continuous function has an antiderivative that can be expressed in terms of elementary functions. This does not change the definition of the definite integral, when the Riemann integral exists, it is still defined through the limit of Riemann sums. An antiderivative is a separate object, it is a function whose derivative equals the integrand. The Fundamental Theorem of Calculus connects these two objects when its hypotheses are satisfied.
+The derivative is defined by taking the limit as the input separation approaches zero,
 
-The Fundamental Theorem of Calculus replaces this limiting procedure with a structurally simpler operation, if an antiderivative $F$ of $f$ is known, the value of the integral is determined entirely by evaluating $F$ at the upper and lower bounds. In this way, the Fundamental Theorem of Calculus **does not redefine the integral, but provides a method of computation that avoids direct engagement with the limiting construction that defines it**.
+```math
+\begin{aligned}
+f'(x)
+&=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
+&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
+&=\lim_{h\to0}(2x+h)\\
+&=2x
+\end{aligned}
+```
 
-This separation explains why Riemann sums appear frequently in definitions and theoretical discussions, **while antiderivatives dominate practical evaluation**. The Riemann sum establishes the meaning of integration as accumulation, while the Fundamental Theorem reveals that, under appropriate conditions, this accumulation can be expressed in terms of boundary values of a derivative-related function.
+The difference quotient compares nearby function values and divides their difference by the corresponding change in the input. Its limit gives the instantaneous rate of change at a point. The important point is that the derivative is local, it describes the behaviour of the function at a particular input.
+
+### Integration - Accumulation Over an Interval
+
+Integration begins with a different construction. Instead of comparing two nearby function values, we divide an interval into many small pieces and add the contribution from each piece. For a function $f(x)$, a typical contribution has the form,
+
+```math
+f(x_i^*)\Delta x
+```
+
+Here, $f(x_i^*)$ is the height of a rectangle and $\Delta x$ is its width. Adding the contributions gives a Riemann sum,
+
+```math
+S_n=\sum_{i=1}^{n}f(x_i^*)\Delta x
+```
+
+The definite integral is the limit of these sums as the partition becomes increasingly fine,
+
+```math
+\int_a^b f(x)\,dx
+=
+\lim_{n\to\infty}
+\sum_{i=1}^{n}f(x_i^*)\Delta x
+```
+
+The integral is therefore global over the interval, it combines contributions from across the interval into one accumulated quantity. It is important not to confuse the fact that both definitions involve limits with the idea that they are the same process.
+
+| Differentiation | Integration |
+|---|---|
+| Compares nearby function values | Adds contributions across an interval |
+| Uses a difference quotient | Uses a sum of function values multiplied by widths |
+| Takes the distance $h$ towards zero | Takes the partition widths towards zero |
+| Finds an instantaneous rate of change | Finds an accumulated quantity |
+
+The difference quotient,
+
+```math
+\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
+```
+
+**does not become an integral by simply reversing its steps**. Integration has its own definition through Riemann sums. The connection between the two is established by the Fundamental Theorem of Calculus, after both constructions have been defined. This is why it is useful to learn accumulation independently of the difference quotient before studying how the two operations are connected.
+
+Notice what happened. **We did not define integration by reversing the difference quotient**. We first defined accumulation using Riemann sums. We then used the difference quotient to investigate how the accumulated quantity changes when its endpoint moves. The result is that the derivative of the accumulation function recovers the original integrand. This is the first part of the Fundamental Theorem of Calculus.
+
+The other part tells us that if $F'(x)=f(x)$, then the accumulated quantity between two endpoints can be calculated from the difference in the antiderivative,
+
+```math
+\boxed{\int_a^b f(x)\,dx=F(b)-F(a)}
+```
+
+The theorem connects two independently defined ideas. 
+
+- Accumulation through integration
+- Instantaneous change through differentiation. 
+  
+It does not make their definitions identical!
 
 <div align='center'>
     <h1> Connecting Accumulation and Differentiation  </h1>
@@ -427,19 +484,27 @@ A'(t)&=v(t)=t^2
 \end{aligned}
 ```
 
-To find the accumulated area, we integrate our velocity function,
+To find our accumulation function, we integrate the velocity function with respect to time,
 
 ```math
-A(t)=\int t^2\,dt
+\begin{aligned}
+\frac{dA}{dt}&=t^2\\
+\int\frac{dA}{dt}\,dt&=\int t^2\,dt\\
+\int dA&=\int t^2\,dt\\
+A(t)&=\frac{1}{3}t^3+C
+\end{aligned}
 ```
 
-This time we want the area accumulated between $t=2$ and $t=8$. We therefore set $t=2$ as the lower bound and $t=8$ as the upper bound, and write the antiderivative using bracket notation,
+This time, we want to find the area accumulated between \(t=2\) and \(t=8\). Rather than considering the total accumulated area from the starting point, we calculate the difference between the accumulated area at these two times. We can express this using a definite integral,
 
 ```math
-A=\int_2^8 t^2\,dt=\left[\frac{1}{3}t^3\right]_2^8
+\begin{aligned}
+A(8)-A(2)&=\int_2^8 t^2\,dt\\
+&=\left[\frac{1}{3}t^3\right]_2^8
+\end{aligned}
 ```
 
-We now substitute the upper bound, then subtract the lower bound,
+Evaluating the upper and lower limits gives us the accumulated area over this interval. We now substitute the upper bound, then subtract the lower bound,
 
 ```math
 \begin{aligned}
@@ -452,178 +517,332 @@ A&=\frac{1}{3}(8)^3-\frac{1}{3}(2)^3\\
 
 Therefore, between $2$ and $8$ seconds, the particle travels a total distance of $168\,\text{m}$. This example demonstrates how integration allows us to calculate the exact accumulated area beneath a curve, even when its shape makes ordinary geometric area formulas impractical.
 
-#### Particle Example 4
+<div align='center'>
+    <h1> Geometric Construction to Analytical Structure </h1>
+</div>
 
-So far, we have calculated displacement by integrating the velocity function. However, suppose we are instead given the difference between two positions on the integral function. Can we use this information to determine the signed area beneath the derivative?
+Once the integral is defined in terms of Riemann sums, it becomes a precise mathematical object independent of any computational technique. At this stage, the integral is fundamentally geometric, it represents accumulated area constructured from arbitrarily fine partitions of an interval. No reference has yet been made to derivatives.
 
-<div align='center'> <img src='./images/28.png' width=400> </div>
+Separately, differentiation is introduced as a measure of instantaneous change. The derivative is defined through the limit of a difference quotient,
 
-The pink curve represents velocity, $v(t)=s'(t)$, while the black curve represents position, $s(t)$. The difference between the two marked positions is $-5.72\,\text{m}$. Using the Fundamental Theorem of Calculus, we know that the signed area beneath the velocity curve is equal to this change in position,
+```math
+f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}
+```
+
+which captures the behaviour of a function at a point rather than the accumulation of values across an interval. These two processes
+
+1. Accumulation 
+2. Rate of change 
+
+emerge from entirely different constructions and therefore have no immediate reason to expect any relationship between them. The connection between these ideas is established only after both have been defined independently. **The Fundamental Theorem of Calculus** states that if a function $f$ is continuous on $[a, b]$ and $F$ is any function satisfying $F'(x) = f(x)$, then
+
+```math
+\int^b_a f(x) \ dx = F(b) - F(a)
+```
+
+**This result is not a definition, it is a theorem linking two independently constructued objects**. The limit of Riemann sums on one side and the evaluation of antiderivatives on the other side. Its significance lies in the fact that it translates a limiting process involving many geometric pieces into a boundary evaluation of a derivative-based object.
+
+The presence of Riemann sums in the definition is often contrasted with their absence in routine computation. This contrast is resolved by distinguishing between what is an integral *is* and how it is *computed*. The Riemann sum defines the integral by specifying it as a limiting accumulation of finite contributions. However evaluating this limit directly is rarely practical because it requires an explicit manipulation of sequences such as,
+
+```math
+S_n = \sum_{i=1}^n f(x_i^\ast) \Delta x
+```
+
+followed by algebraic simplification and passage to the limit $n \to \infty$. Even for simple functions, this process can involve substantial computation. **There are the definitions (limit of difference quotient, limit of Riemann sum) and then there are practical methods that are much faster**. Not every continuous function has an antiderivative that can be expressed in terms of elementary functions. This does not change the definition of the definite integral, when the Riemann integral exists, it is still defined through the limit of Riemann sums. An antiderivative is a separate object, it is a function whose derivative equals the integrand. The Fundamental Theorem of Calculus connects these two objects when its hypotheses are satisfied.
+
+The Fundamental Theorem of Calculus replaces this limiting procedure with a structurally simpler operation, if an antiderivative $F$ of $f$ is known, the value of the integral is determined entirely by evaluating $F$ at the upper and lower bounds. In this way, the Fundamental Theorem of Calculus **does not redefine the integral, but provides a method of computation that avoids direct engagement with the limiting construction that defines it**.
+
+This separation explains why Riemann sums appear frequently in definitions and theoretical discussions, **while antiderivatives dominate practical evaluation**. The Riemann sum establishes the meaning of integration as accumulation, while the Fundamental Theorem reveals that, under appropriate conditions, this accumulation can be expressed in terms of boundary values of a derivative-related function.
+
+<div align='center'>
+    <h1> Area Representation  </h1>
+</div>
+
+The concept of integration is not fundamentally about computing areas. Area is simply the first geometric application through which the subject is introduced. More generally, integration describes the accumulation of many infinitesimal contributions into a single total quantity. The quantity being accumulated depends entirely on the meaning of the function being integrated. This interpretation becomes particularly clear when considering physical units.
+
+Suppose a graph represents velocity as a function of time. The vertical axis has units of $\frac{m}{s}$, while the horizontal axis has units of $s$. Each rectangle in a Riemann sum has area,
+
+```math
+(\text{height})(\text{width}) = \frac{m}{s}s = m
+```
+
+The numerical value of a rectangle approximates how far an object travels during that short interval of time. Summing the areas of all rectangles therefore approximates total distance travelled over the interval. As the rectangle becomes thinner, this approximation converges to the exact accumulated distance. Thus, integration naturally combines countless infinitesimal changes in position into a single total displacement.
+
+Suppose the velocity of an object is
+
+```math
+v(x) = 2x
+```
+
+Each infinitesimal contribution to displacement is
+
+```math
+v(x) dx
+```
+
+Accumulating these contributions from $a$ to $b$ gives
+
+```math
+\int^b_a 2x dx
+```
+
+According to the Fundamental Theorem of Calculus
+
+```math
+\int^b_a 2x \ dx = F(b) - F(a) = [x^2]^b_a = b^2 - a^2
+```
+
+Notice what has happened. The left-hand side expresses displacement as the accumulation of infinitely many infinitesimal pieces of distance. The right-hand side computes precisely the same quantity without ever constructing those pieces explicitly. The theorem therefore does not redefine the integral, it reveals that the accumulated quantity defined through Riemann sums is exactly equal to the change in an antiderivative evaluated at the endpoints.
+
+The same principle applies regardless of the physical quantity involved. Integrating,
+
+- Acceleration $\left( \frac{m}{s^2} \right)$ with respect to time $s$ produces velocity $\left( \frac{m}{s} \right)$
+
+- Power $\left( \frac{J}{s} \right)$ with respect to time produces energy ($J$)
+
+- Density $\left( \frac{kg}{m^3} \right)$ with respect to volume $\left( m^3 \right)$ produces mass $(kg)$.
+
+In every case, integration accumulates a quantity measured "per unit" of the independent variable into the corresponding total quantity. Area under a curve is therefore not the defining intuition behind integration, but rather one particular instance of a much broader principle of accumulation.
+
+<div align='center'>
+<h1>Integration Determines Change, Not Absolute Position</h1>
+</div>
+
+An important distinction when interpreting definite integrals is that they determine the **net change** in a function over an interval, rather than necessarily revealing its actual starting and ending values. Consider a particle travelling with a constant velocity of $1\,\text{m/s}$. Its velocity function is,
+
+```math
+v(t)=1
+```
+
+Since velocity is the derivative of position, we can integrate to find the position function,
 
 ```math
 \begin{aligned}
-\int_2^9 v(t)\,dt
-&=s(9)-s(2)\\
-&=-5.72\,\text{m}
+s'(t)&=v(t)=1\\
+s(t)&=\int 1\,dt\\
+&=t+C
 \end{aligned}
 ```
 
-Therefore, even without knowing the equation of the velocity function, we can determine that the net signed area is $-5.72\,\text{m}$.
+The constant of integration represents an unknown starting position. Without knowing its value, we cannot determine the particle's absolute position.
 
-
-<div align='center'>
-    <h1> Differentiation and Integration Are Different Constructions </h1>
-</div>
-
-A common source of confusion when learning integration is to approach it as though it were simply the difference quotient performed backwards. This is understandable because differentiation and integration are closely connected, and both involve limits. However, they begin with different mathematical questions and are defined through different limiting processes.
-
-- Differentiation asks how quickly a function changes at a particular point. 
-- Integration asks how much a quantity accumulates over an interval. 
-
-These are not the same question, and neither definition is obtained by reversing the other.
-
-### Differentiation - A Local Rate of Change
-
-Consider a function,
-
-```math
-y=x^2
-```
-
-To determine how quickly $y$ changes relative to $x$, we compare the function's values at two nearby inputs. We introduce a small change $h$ in the input and calculate the corresponding change in the output,
-
-```math
-\frac{f(x+h)-f(x)}{h}
-```
-
-The derivative is defined by taking the limit as the input separation approaches zero,
+For example, consider two possible position functions,
 
 ```math
 \begin{aligned}
-f'(x)
-&=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}\\
-&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
-&=\lim_{h\to0}(2x+h)\\
-&=2x
+s_1(t)&=t+2\\
+s_2(t)&=t+10
 \end{aligned}
 ```
 
-The difference quotient compares nearby function values and divides their difference by the corresponding change in the input. Its limit gives the instantaneous rate of change at a point. The important point is that the derivative is local, it describes the behaviour of the function at a particular input.
-
-### Integration - Accumulation Over an Interval
-
-Integration begins with a different construction. Instead of comparing two nearby function values, we divide an interval into many small pieces and add the contribution from each piece.
-
-For a function $f(x)$, a typical contribution has the form,
-
-```math
-f(x_i^*)\Delta x
-```
-
-Here, $f(x_i^*)$ is the height of a rectangle and $\Delta x$ is its width. Adding the contributions gives a Riemann sum,
-
-```math
-S_n=\sum_{i=1}^{n}f(x_i^*)\Delta x
-```
-
-The definite integral is the limit of these sums as the partition becomes increasingly fine,
-
-```math
-\int_a^b f(x)\,dx
-=
-\lim_{n\to\infty}
-\sum_{i=1}^{n}f(x_i^*)\Delta x
-```
-
-The integral is therefore global over the interval, it combines contributions from across the interval into one accumulated quantity.
-
-### Both involve limits, but the limits do different jobs
-
-It is important not to confuse the fact that both definitions involve limits with the idea that they are the same process.
-
-| Differentiation | Integration |
-|---|---|
-| Compares nearby function values | Adds contributions across an interval |
-| Uses a difference quotient | Uses a sum of function values multiplied by widths |
-| Takes the separation $h$ towards zero | Takes the partition widths towards zero |
-| Finds an instantaneous rate of change | Finds an accumulated quantity |
-
-The difference quotient,
-
-```math
-\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
-```
-
-**does not become an integral by simply reversing its steps**. Integration has its own definition through Riemann sums. The connection between the two is established by the Fundamental Theorem of Calculus, after both constructions have been defined. This is why it is useful to learn accumulation independently of the difference quotient before studying how the two operations are connected.
+Both functions describe a particle travelling at the same constant velocity of $1\,\text{m/s}$, since differentiating either function gives $v(t)=1$. However, their initial positions are different. For the first function, the particle starts at position 2 metres and reaches position 5 metres after 3 seconds. For the second function, it starts at position 10 metres and reaches position 13 metres after the same duration.
 
 <div align='center'>
-    <h1> The Fundamental Theorem Connects the Two Constructions </h1>
+    <img src='./images/27.png' width=600>
 </div>
 
-We can now explain why differentiation and integration are related, despite being defined differently. Suppose $f(t)$ is a continuous function. Define a new function $A(t)$ that records the accumulated integral from a fixed starting point $a$ to a variable endpoint $t$,
-
-```math
-A(t)=\int_a^t f(u)\,du
-```
-
-The letter $u$ is a dummy variable of integration. The endpoint $t$ is allowed to vary, so $A(t)$ tells us how much has accumulated as the endpoint moves. Now increase the endpoint by a small amount $\Delta t$. The additional accumulation is,
-
-```math
-A(t+\Delta t)-A(t)
-=
-\int_t^{t+\Delta t}f(u)\,du
-```
-
-For a sufficiently small interval, this additional accumulation is approximately a rectangle with height $f(t)$ and width $\Delta t$,
-
-```math
-A(t+\Delta t)-A(t)\approx f(t)\Delta t
-```
-
-Divide by $\Delta t$,
-
-```math
-\frac{A(t+\Delta t)-A(t)}{\Delta t}\approx f(t)
-```
-
-As $\Delta t$ approaches zero, the approximation becomes exact. The left-hand side becomes the difference quotient for $A(t)$,
+Despite their different starting and ending positions, both particles experience exactly the same displacement of 3 metres. We can calculate this displacement by integrating their common velocity function,
 
 ```math
 \begin{aligned}
-A'(t)
-&=\lim_{\Delta t\to0}
-\frac{A(t+\Delta t)-A(t)}{\Delta t}\\
-&=f(t)
+\Delta s&=\int_0^3 v(t)\,dt\\
+&=\int_0^3 1\,dt\\
+&=[t]_0^3\\
+&=3-0\\
+&=3\,\text{m}
 \end{aligned}
 ```
 
-This is the key connection, **the derivative of an accumulation function is the function being accumulated.**
-
-<div align='center'>
-    <img src='./images/34.png' width=800>
-</div>
-
-Notice what happened. **We did not define integration by reversing the difference quotient**. We first defined accumulation using Riemann sums. We then used the difference quotient to investigate how the accumulated quantity changes when its endpoint moves. The result is that the derivative of the accumulation function recovers the original integrand. This is the first part of the Fundamental Theorem of Calculus.
-
-The other part tells us that if $F'(x)=f(x)$, then the accumulated quantity between two endpoints can be calculated from the difference in the antiderivative,
+This demonstrates that the definite integral determines the difference between the endpoint positions, but does not independently determine what those positions are. The reason becomes clear when we consider the arbitrary constant,
 
 ```math
-\boxed{\int_a^b f(x)\,dx=F(b)-F(a)}
+\begin{aligned}
+\Delta s&=s(3)-s(0)\\
+&=(3+C)-(0+C)\\
+&=3
+\end{aligned}
 ```
 
-The theorem connects two independently defined ideas. 
+Regardless of the value of $C$, the displacement remains 3 metres because the constant cancels when we subtract the initial position from the final position. Therefore, integration allows us to determine how much a particle has displaced over an interval, even when its absolute starting position is unknown. To determine its actual position, we need additional information, such as its initial position at a known time.
 
-- Accumulation through integration
-- Instantaneous change through differentiation. 
-  
-It does not make their definitions identical!
+<div align='center'>
+<h1>Including Negative Area in Integration</h1>
+</div>
 
+So far, our examples have involved functions that remain positive throughout the interval of integration. This means that the entire area beneath the curve lies above the horizontal axis, and our definite integrals have produced positive results. However, functions can also take negative values, meaning that portions of the graph can fall below the horizontal axis. What happens when we include these regions in our integration?
+
+An important property of definite integration is that **areas above the horizontal axis contribute positively, while areas below the horizontal axis contribute negatively**. This means that integration does not simply add together the geometric areas of each region. Instead, it calculates what we call the *signed area*. To understand why this happens and what it means, let's return to our particle example.
+
+### Understanding Negative Area Through Velocity
+
+Previously, we considered particles travelling with positive velocities. This meant that the particles were always moving in the positive direction, and their displacement continually increased. However, particles can also change direction. For example, a particle travelling forwards can eventually reverse direction and begin travelling backwards.
+
+We can represent this using a velocity-time graph. When velocity is positive, the particle travels in the positive direction. When velocity is negative, the particle travels in the opposite direction. Consider a particle travelling forwards at a constant velocity of $2\,\text{m/s}$ for $5$ seconds, before reversing direction and travelling backwards at $2\,\text{m/s}$ for another $3$ seconds.
+
+<div align='center'>
+    <img src='./images/particle_forward_backward_centered.gif' width=800>
+</div>
+
+We can describe its velocity using the following piecewise function,
+
+```math
+v(t)=
+\begin{cases}
+2 & 0\leq t\leq5\\
+-2 & 5<t\leq8
+\end{cases}
+```
+
+<div align='center'>
+    <img src='./images/26.png' width=600>
+</div>
+
+
+The displacement during the first $5$ seconds is positive,
+
+```math
+\begin{aligned}
+\Delta s_1
+&=\int_0^5 2\,dt\\
+&=[2t]_0^5\\
+&=2(5)-2(0)\\
+&=10\,\text{m}
+\end{aligned}
+```
+
+During the following $3$ seconds, the particle travels in the opposite direction. Its velocity is now negative, meaning that the area beneath the velocity-time graph contributes negatively to its displacement,
+
+```math
+\begin{aligned}
+\Delta s_2
+&=\int_5^8 -2\,dt\\
+&=[-2t]_5^8\\
+&=-2(8)-(-2(5))\\
+&=-16+10\\
+&=-6\,\text{m}
+\end{aligned}
+```
+
+Notice that the negative result does not mean the particle travelled a negative distance. It means that the particle displaced itself $6$ metres in the negative **direction**. We can combine both intervals to calculate the particle's total displacement,
+
+```math
+\begin{aligned}
+\Delta s
+&=\int_0^8 v(t)\,dt\\
+&=10+(-6)\\
+&=4\,\text{m}
+\end{aligned}
+```
+
+Therefore, the particle finishes $4$ metres ahead of its **original starting position**.
+
+<div align='center'>
+    <img src='./images/signed_area_position_velocity_animation_final_layout.gif' width=600>
+</div>
+
+
+### Displacement Versus Total Distance
+
+This example introduces an important distinction between displacement and distance. Although the particle has a net displacement of only $4$ metres, it has actually travelled a total distance of $16$ metres. We can see the difference by comparing the two calculations,
+
+| Measurement | Calculation | Result |
+|---|---|---:|
+| Forward displacement | $5\times2$ | $+10\,\text{m}$ |
+| Backward displacement | $3\times-2$ | $-6\,\text{m}$ |
+| Net displacement | $10-6$ | $4\,\text{m}$ |
+| Total distance | $10+6$ | $16\,\text{m}$ |
+
+The distinction is that 
+
+- **Displacement** considers both the magnitude and direction of movement
+- **Distance** measures the total length travelled, regardless of direction. 
+
+This is why we distinguish between the signed area beneath a velocity-time graph and the total geometric area.
+
+**Net displacement** is calculated by integrating velocity,
+
+```math
+\boxed{\Delta s=\int_a^b v(t)\,dt}
+```
+
+**Total distance travelled** is calculated by integrating the absolute value of velocity, also known as speed,
+
+```math
+\boxed{D=\int_a^b |v(t)|\,dt}
+```
+
+The absolute value ensures that negative velocities also contribute positively when calculating total distance. This demonstrates why negative areas are important. They are not simply mathematical inconveniences, they represent quantities accumulating in the opposite direction.
+
+### Negative Area In a General Function
+
+We can now apply this understanding to a more general function,
+
+```math
+f(x)=0.1x^2-1.5x+4
+```
+
+<div align='center'>
+    <img src='./images/25.png' width=600>
+</div>
+
+<div align='center'>
+We want to calculate the signed area between $x=2$ and $x=9$.
+<br> </br>
+</div>
+
+The graph crosses the horizontal axis within our interval. This creates two distinct regions,
+
+1. A green region above the horizontal axis, representing positive area.
+2. A red region below it, representing negative area.
+
+When calculating the definite integral, these regions offset one another. We can calculate the definite integral using the antiderivative of our function,
+
+```math
+\begin{aligned}
+\int_2^9 (0.1x^2-1.5x+4)\,dx
+&=\left[\frac{1}{30}x^3-\frac{3}{4}x^2+4x\right]_2^9\\
+&=\left(\frac{1}{30}(9)^3-\frac{3}{4}(9)^2+4(9)\right)\\
+&\quad-\left(\frac{1}{30}(2)^3-\frac{3}{4}(2)^2+4(2)\right)\\
+&=-\frac{343}{60}\\
+&\approx-5.717
+\end{aligned}
+```
+
+The result is negative because the red region below the horizontal axis is larger than the green region above it. Consequently, the negative contribution outweighs the positive contribution, producing a negative net area. It is important to understand that this does not mean the geometric area is negative. Geometric area is always non-negative. Instead, the negative result tells us that the accumulated negative contribution exceeds the accumulated positive contribution.
+
+If we interpret this function as a velocity function, the negative result means that the particle's net displacement over the interval is approximately $5.717$ units in the negative direction. In other words, its final position is behind its starting position. Other applications of negative net area represent,
+
+- **Electrical Charge** - If we integrate electrical current over time and obtain a negative result, it means there has been a net flow of electrical charge in the negative direction, relative to the chosen reference direction.
+
+- **Population Growth** - If we integrate a population growth rate over time and obtain a negative result, it means the population has experienced a net decrease over that interval. The population has lost more individuals than it has gained.
+
+- **Energy Transfer** - If we integrate power over time and obtain a negative result, it means there has been a net transfer of energy out of the system, rather than energy being supplied to it. This depends on the chosen sign convention.
+
+### Calculating Total Geometric Area
+
+<div align='center'>
+What if we instead wanted to calculate the total geometric area beneath the curve?
+<br></br>
+</div>
+
+In this case, we would not want the positive and negative regions to cancel one another. Instead, we would add the magnitudes of both regions. To do this, we can split the integral at the point where the function crosses the horizontal axis and take the absolute value of the negative contribution. Mathematically, this is equivalent to integrating the absolute value of the function,
+
+```math
+\boxed{\text{Total area}=\int_a^b |f(x)|\,dx}
+```
+
+This ensures that every region contributes positively, regardless of whether it lies above or below the horizontal axis. There are two important distinctions to remember,
+
+- **Definite integral** - Calculates the net signed area, allowing positive and negative regions to offset one another.
+- **Total geometric area** - Adds the magnitudes of all regions, regardless of whether they lie above or below the horizontal axis.
+
+This distinction is particularly important when working with physical quantities such as velocity. Integrating velocity (Speed and Direction) gives us displacement, which accounts for direction, whereas integrating speed (Directionless) gives us the total distance travelled. **Integration is therefore not simply a method for calculating geometric area. It is a method of measuring accumulated quantities**, where the sign of the function determines the direction in which that quantity changes.
 
 <div align='center'>
     <h1> Differentiation and Integration. The Variables Matter </h1>
 </div>
 
-The relationship between differentiation and integration can become confusing when the dependent variable appears as the integration variable. To understand why, we need to distinguish between differentiating an expression with respect to $x$, integrating with respect to $x$, and integrating directly with respect to $y$. These operations are related, but their notation describes different mathematical questions.
+The relationship between differentiation and integration can become confusing when the variable of integration differs from the variable with respect to which the original expression was differentiated. For example, an expression such as $\frac{dy}{dx}$ represents the rate of change of $y$ with respect to $x$, yet we may encounter situations where we integrate with respect to $y$ instead. To understand why this is possible, we need to distinguish between integrating with respect to the original independent variable $x$ and integrating with respect to the dependent variable $y$. Although these operations are closely related, their notation describes different mathematical processes.
 
 Consider the function,
 
@@ -634,19 +853,24 @@ y=x^2
 Here, $y$ is a function of $x$. We can make this dependence explicit by writing $y=y(x)$. When we differentiate the equation with respect to $x$, we apply the same derivative operator to both sides,
 
 ```math
-\frac{d}{dx}(y)=\frac{d}{dx}(x^2)
-```
-
-Since $y$ depends on $x$, the derivative of the left-hand side is not $1$. It is,
-
-```math
-\boxed{\frac{dy}{dx}=2x}
+\begin{aligned}
+\frac{d}{dx}(y)&=\frac{d}{dx}(x^2) \\
+\frac{dy}{dx} &=\lim_{h\to0}\frac{y(x+h)-y(x)}{h}\\
+&=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}\\
+&=2x
+\end{aligned}
 ```
 
 The expression $\frac{d}{dx}(y)$ means, how does the value of $y$ change as $x$ changes? We are differentiating the dependent variable $y$ with respect to the independent variable $x$. We are not differentiating $y$ with respect to itself. This is different from differentiating the expression $y$ with respect to $y$,
 
 ```math
-\frac{d}{dy}(y)=1
+\frac{d}{dy}(y) = y
+```
+
+Where $f(y) = y$,
+
+```math
+\frac{d}{dy}(y)=\lim_{h\to0}\frac{(y+h)-y}{h}=\lim_{h\to0}\frac{h}{h}=1
 ```
 
 The distinction is the variable written underneath the derivative. The expression being differentiated may look identical, but the result depends on which variable is changing.
@@ -665,7 +889,7 @@ In differential notation, we can express the corresponding change in $y$ as,
 dy=2x\,dx
 ```
 
-This equation is particularly important because it relates the change in $y$ directly to the change in $x$. It gives us two ways to **describe the same change**:
+This equation is particularly important because it relates the change in $y$ directly to the change in $x$. It gives us two ways to **describe the same change**,
 
 - Directly as a change in $y$
 - As the change produced when $x$ moves and $y$ responds.
@@ -682,7 +906,7 @@ Here, $y$ is not a separate, unrelated variable. Its value is determined by $x$.
 \int_0^1 1\,dy=1
 ```
 
-Why is the integrand $1$? Because we are simply adding up the changes in $y$. Each small contribution is $1\cdot dy$. We are not measuring how quickly $y$ changes with respect to $x$; we are accumulating the changes in $y$ itself. Alternatively, we can accumulate those same changes by following how $x$ moves. We know that,
+Why is the integrand $1$? Because we are simply adding up the changes in $y$. Each small contribution is $1\cdot dy$. We are not measuring how quickly $y$ changes with respect to $x$, **we are accumulating the changes in $y$ itself**. Alternatively, we can accumulate those same changes by following how $x$ moves. We know that,
 
 ```math
 dy=2x\,dx
@@ -754,6 +978,8 @@ This is why there is no contradiction. Integrating $1$ with respect to $y$ gives
     <img src='./images/35.png' width=800>
 </div>
 
+Although these two integrals are equal, it is important to understand that they describe two different ways of accumulating the same quantity. Integration allows us to accumulate small contributions over an interval, and by first finding an indefinite integral, we obtain an antiderivative that can later be used to calculate the accumulated area when limits are applied. In this example, $\int dy$ accumulates the changes in the dependent variable $y$ directly, whereas $\int 2x\,dx$ calculates that same accumulation by following the changes in $x$ and accounting for how they affect $y$. The resulting accumulation is equal because the differential relationship $dy=2x\,dx$ establishes that both expressions represent the same infinitesimal change. We must therefore distinguish between differentiation, which describes a relationship between rates of change, and integration, which accumulates quantities. Recognising this distinction is essential to understanding why integration can be performed with respect to either variable.
+
 ### Why These Two Integrals Give the Same Accumulation
 
 The equality,
@@ -775,15 +1001,107 @@ is not a claim that the two integrals have identical integrands or use the same 
 - On the left, we accumulate the values of $2x$ as $x$ moves from $0$ to $1$. 
 - On the right, we accumulate the constant value $1$ as $y$ moves from $0$ to $1$. 
   
-The accumulated values are equal because $dy=2x\,dx$ describes the same differential changes.
+The accumulated values are equal because $dy=2x\,dx$ describes the same differential changes. The two integrals can also be understood as areas under two different integrand graphs.
 
-The two integrals can also be understood as areas under two different integrand graphs. The left graph is $f(x)=2x$, with $x$ on the horizontal axis. The right graph is $g(y)=1$, with $y$ on the horizontal axis. The left region is triangular and the right region is rectangular, but both have area $1$.
+- The left graph is $f(x)=2x$, with $x$ on the horizontal axis.
+- The right graph is $g(y)=1$, with $y$ on the horizontal axis. 
 
-This is the important point, **the integration variable determines how the accumulation is measured, and changing that variable requires the integrand and limits to change consistently.** The accumulated quantity remains the same.
+The left region is triangular and the right region is rectangular, but both have area $1$. This is the important point, **the integration variable determines how the accumulation is measured, and changing that variable requires the integrand and limits to change consistently.** The accumulated quantity remains the same.
 
 <div align='center'>
-    <img src='./images/33.png' width='900'>
+    <img src='./images/33.png' width='800'>
 </div>
+
+# From Accumulated Change to a General Equation
+
+We have established that,
+
+```math
+\frac{dy}{dx}=2x
+```
+
+This tells us how quickly the dependent variable $y$ changes as the independent variable $x$ changes. By integrating this relationship, we accumulate those changes in $y$. However, an important question remains, 
+
+<div align='center'>
+How does accumulating the changes in $y$ give us an equation that determines the value of $y$ for any given value of $x$?
+<br> </br>
+</div>
+
+To understand this, rather than considering a single interval with a fixed endpoint, we can consider how much $y$ changes as $x$ moves from $0$ to any arbitrary point $x$. We know that,
+
+```math
+dy=2x\,dx
+```
+
+Therefore, the total change in $y$ over this interval is,
+
+```math
+\Delta y=\int_0^x 2u\,du
+```
+
+Here, $u$ is a dummy variable of integration. We use it instead of $x$ because $x$ represents the arbitrary upper endpoint of our interval. Evaluating the integral gives,
+
+```math
+\begin{aligned}
+\Delta y
+&=\left[u^2\right]_0^x\\
+&=x^2-0^2\\
+&=x^2
+\end{aligned}
+```
+
+This tells us that the total change in $y$ from $x=0$ to any arbitrary point $x$ is $x^2$. However, we must remember that $x^2$ represents the change in $y$, not necessarily its actual value. To determine the value of $y$ at our endpoint, we must add this accumulated change to its initial value. If we denote the initial value by $y(0)$, then,
+
+```math
+\begin{aligned}
+\Delta y&=y(x)-y(0)\\
+x^2&=y(x)-y(0)\\
+y(x)&=y(0)+x^2
+\end{aligned}
+```
+
+<div align='center'>
+    <img src='./images/41.png' width=600>
+</div>
+
+This is the important connection. We have turned the accumulated change in $y$ into a general equation for its value at any point $x$. We are no longer calculating the change over just one particular interval. Because the upper endpoint is arbitrary, the equation describes the relationship between $x$ and $y$ across the entire domain.
+
+Since $y(0)$ is a fixed initial value, we can represent it using an arbitrary constant $C$. Our general equation therefore becomes,
+
+```math
+\boxed{y=x^2+C}
+```
+
+This is precisely the result we obtain by integrating our original differential relationship indefinitely,
+
+```math
+\begin{aligned}
+\int dy&=\int 2x\,dx\\
+y+C_1&=x^2+C_2\\
+y&=x^2+C
+\end{aligned}
+```
+
+Both approaches give us the same family of equations. The indefinite integral gives us the general antiderivative, while the definite integral from $0$ to $x$ explicitly shows how the accumulated change, together with the initial value, determines $y$ at any point.
+
+It is important to distinguish between these two forms of integration. An indefinite integral has no specified bounds and gives us a family of antiderivatives. A definite integral has specified bounds and calculates the accumulated change over that interval. In our example, the upper bound is the arbitrary variable $x$, so the definite integral gives us a general accumulation function rather than just one numerical result. Adding bounds does not make integration possible; instead, the bounds specify which interval we are accumulating over. By allowing one of those bounds to remain variable, we can describe how the accumulated quantity changes as the endpoint moves.
+
+For example, suppose we know that the initial value is $y(0)=3$. Our general equation becomes,
+
+```math
+\begin{aligned}
+y(x)&=y(0)+x^2\\
+&=3+x^2
+\end{aligned}
+```
+
+Now, if we want to determine the value of $y$ when $x=2$, we simply substitute,
+
+```math
+y(2)=3+2^2=7
+```
+
+The important thing to understand is that integration first gives us the accumulated change, and the initial value allows us to recover the actual value of the dependent variable. By leaving the endpoint arbitrary, we obtain a general equation that describes the value of $y$ for any given value of $x$. This is how integration allows us to move from knowing a rate of change to recovering the relationship between the original variables.
 
 ### Differentiation and Integration Are Inverse Operations — With the Variable Specified
 
@@ -930,7 +1248,7 @@ We have established that,
 \int_a^b\frac{1}{y(x)}\frac{dy}{dx}\,dx
 ```
 
-accumulates weighted changes in $y$ while $x$ moves from $a$ to $b$. Because $y$ is a function of $x$, every value of $x$ corresponds to a value of $y$. If $y(x)$ is differentiable and monotonic over the interval, we can describe the same progression using $y$ as the horizontal variable instead.
+accumulates weighted changes in $y$ while $x$ moves from $a$ to $b$. Because $y$ is a function of $x$, every value of $x$ corresponds to a value of $y$. If $y(x)$ is differentiable over the interval, we can describe the same progression using $y$ as the horizontal variable instead.
 
 The substitution is,
 
@@ -1198,272 +1516,6 @@ We can now distinguish between the two situations,
 - An **indefinite integral** finds a family of antiderivatives. Since there are no specified endpoints, there are no limits to convert. **We integrate using the new variable and express the result in terms of the original relationship**.
 
 It is important to remember that an indefinite integral is not itself a specific accumulated numerical value. It gives us a function that we can later evaluate at two endpoints to calculate the accumulated change over an interval. **The key idea is that changing the integration variable changes how we describe the accumulation, not the underlying relationship between the variables.** For definite integrals, we must transform the endpoints as well. For indefinite integrals, we find an antiderivative and can verify that it is correct by differentiating with respect to the original variable.
-
-<div align='center'>
-<h1>Including Negative Area in Integration</h1>
-</div>
-
-So far, our examples have involved functions that remain positive throughout the interval of integration. This means that the entire area beneath the curve lies above the horizontal axis, and our definite integrals have produced positive results. However, functions can also take negative values, meaning that portions of the graph can fall below the horizontal axis. What happens when we include these regions in our integration?
-
-An important property of definite integration is that **areas above the horizontal axis contribute positively, while areas below the horizontal axis contribute negatively**. This means that integration does not simply add together the geometric areas of each region. Instead, it calculates what we call the *signed area*. To understand why this happens and what it means, let's return to our particle example.
-
-### Understanding Negative Area Through Velocity
-
-Previously, we considered particles travelling with positive velocities. This meant that the particles were always moving in the positive direction, and their displacement continually increased. However, particles can also change direction. For example, a particle travelling forwards can eventually reverse direction and begin travelling backwards.
-
-We can represent this using a velocity-time graph. When velocity is positive, the particle travels in the positive direction. When velocity is negative, the particle travels in the opposite direction. Consider a particle travelling forwards at a constant velocity of $2\,\text{m/s}$ for $5$ seconds, before reversing direction and travelling backwards at $2\,\text{m/s}$ for another $3$ seconds.
-
-We can describe its velocity using the following piecewise function,
-
-```math
-v(t)=
-\begin{cases}
-2 & 0\leq t\leq5\\
--2 & 5<t\leq8
-\end{cases}
-```
-
-<div align='center'>
-    <img src='./images/26.png' width=600>
-</div>
-
-
-The displacement during the first $5$ seconds is positive,
-
-```math
-\begin{aligned}
-\Delta s_1
-&=\int_0^5 2\,dt\\
-&=[2t]_0^5\\
-&=2(5)-2(0)\\
-&=10\,\text{m}
-\end{aligned}
-```
-
-During the following $3$ seconds, the particle travels in the opposite direction. Its velocity is now negative, meaning that the area beneath the velocity-time graph contributes negatively to its displacement,
-
-```math
-\begin{aligned}
-\Delta s_2
-&=\int_5^8 -2\,dt\\
-&=[-2t]_5^8\\
-&=-2(8)-(-2(5))\\
-&=-16+10\\
-&=-6\,\text{m}
-\end{aligned}
-```
-
-Notice that the negative result does not mean the particle travelled a negative distance. **It means that the particle displaced itself $6$ metres in the negative direction**. We can combine both intervals to calculate the particle's total displacement,
-
-```math
-\begin{aligned}
-\Delta s
-&=\int_0^8 v(t)\,dt\\
-&=10+(-6)\\
-&=4\,\text{m}
-\end{aligned}
-```
-
-Therefore, the particle finishes $4$ metres ahead of its original starting position.
-
-<div align='center'>
-    <img src='./images/signed_area_position_velocity_animation_final_layout.gif' width=600>
-</div>
-
-
-### Displacement Versus Total Distance
-
-This example introduces an important distinction between displacement and distance. Although the particle has a net displacement of only $4$ metres, it has actually travelled a total distance of $16$ metres. We can see the difference by comparing the two calculations,
-
-| Measurement | Calculation | Result |
-|---|---|---:|
-| Forward displacement | $5\times2$ | $+10\,\text{m}$ |
-| Backward displacement | $3\times-2$ | $-6\,\text{m}$ |
-| Net displacement | $10-6$ | $4\,\text{m}$ |
-| Total distance | $10+6$ | $16\,\text{m}$ |
-
-The distinction is that displacement considers both the magnitude and direction of movement, whereas distance measures the total length travelled, regardless of direction. This is why we distinguish between the signed area beneath a velocity-time graph and the total geometric area.
-
-**Net displacement** is calculated by integrating velocity,
-
-```math
-\boxed{\Delta s=\int_a^b v(t)\,dt}
-```
-
-**Total distance travelled** is calculated by integrating the absolute value of velocity, also known as speed,
-
-```math
-\boxed{D=\int_a^b |v(t)|\,dt}
-```
-
-The absolute value ensures that negative velocities also contribute positively when calculating total distance. This demonstrates why negative areas are important. They are not simply mathematical inconveniences, they represent quantities accumulating in the opposite direction.
-
-### Negative Area In a General Function
-
-We can now apply this understanding to a more general function,
-
-```math
-f(x)=0.1x^2-1.5x+4
-```
-
-<div align='center'>
-    <img src='./images/25.png' width=600>
-</div>
-
-Suppose we want to calculate the definite integral between $x=2$ and $x=9$.
-
-The graph crosses the horizontal axis within our interval. This creates two distinct regions - a green region above the horizontal axis and a red region below it. The green region represents positive area, while the red region represents negative area. When calculating the definite integral, these regions offset one another.
-
-We can calculate the definite integral using the antiderivative of our function,
-
-```math
-\begin{aligned}
-\int_2^9 (0.1x^2-1.5x+4)\,dx
-&=\left[\frac{1}{30}x^3-\frac{3}{4}x^2+4x\right]_2^9\\
-&=\left(\frac{1}{30}(9)^3-\frac{3}{4}(9)^2+4(9)\right)\\
-&\quad-\left(\frac{1}{30}(2)^3-\frac{3}{4}(2)^2+4(2)\right)\\
-&=-\frac{343}{60}\\
-&\approx-5.717
-\end{aligned}
-```
-
-The result is negative because the red region below the horizontal axis is larger than the green region above it. Consequently, the negative contribution outweighs the positive contribution, producing a negative net area. It is important to understand that this does not mean the geometric area is negative. Geometric area is always non-negative. Instead, the negative result tells us that the accumulated negative contribution exceeds the accumulated positive contribution.
-
-If we interpret this function as a velocity function, the negative result means that the particle's net displacement over the interval is approximately $5.717$ units in the negative direction. In other words, its final position is behind its starting position. Other applications of negative net area represent,
-
-- **Electrical Charge** - If we integrate electrical current over time and obtain a negative result, it means there has been a net flow of electrical charge in the negative direction, relative to the chosen reference direction.
-
-- **Population Growth** - If we integrate a population growth rate over time and obtain a negative result, it means the population has experienced a net decrease over that interval. The population has lost more individuals than it has gained.
-
-- **Energy Transfer** - If we integrate power over time and obtain a negative result, it means there has been a net transfer of energy out of the system, rather than energy being supplied to it. This depends on the chosen sign convention.
-
-### Calculating Total Geometric Area
-
-What if we instead wanted to calculate the total geometric area beneath the curve?
-
-In this case, we would not want the positive and negative regions to cancel one another. Instead, we would add the magnitudes of both regions. To do this, we can split the integral at the point where the function crosses the horizontal axis and take the absolute value of the negative contribution. Mathematically, this is equivalent to integrating the absolute value of the function,
-
-```math
-\boxed{\text{Total area}=\int_a^b |f(x)|\,dx}
-```
-
-This ensures that every region contributes positively, regardless of whether it lies above or below the horizontal axis. There are two important distinctions to remember,
-
-- **Definite integral** - Calculates the net signed area, allowing positive and negative regions to offset one another.
-- **Total geometric area** - Adds the magnitudes of all regions, regardless of whether they lie above or below the horizontal axis.
-
-This distinction is particularly important when working with physical quantities such as velocity. Integrating velocity (Speed and Direction) gives us displacement, which accounts for direction, whereas integrating speed (Directionless) gives us the total distance travelled. **Integration is therefore not simply a method for calculating geometric area. It is a method of measuring accumulated quantities**, where the sign of the function determines the direction in which that quantity changes.
-
-<div align='center'>
-<h1>Integration Determines Change, Not Absolute Position</h1>
-</div>
-
-An important distinction when interpreting definite integrals is that they determine the net change in a function over an interval, rather than necessarily revealing its actual starting and ending values. Consider a particle travelling with a constant velocity of $1\,\text{m/s}$. Its velocity function is,
-
-```math
-v(t)=1
-```
-
-Since velocity is the derivative of position, we can integrate to find the position function,
-
-```math
-\begin{aligned}
-s'(t)&=v(t)=1\\
-s(t)&=\int 1\,dt\\
-&=t+C
-\end{aligned}
-```
-
-The constant of integration represents an unknown starting position. Without knowing its value, we cannot determine the particle's absolute position.
-
-For example, consider two possible position functions,
-
-```math
-\begin{aligned}
-s_1(t)&=t+2\\
-s_2(t)&=t+10
-\end{aligned}
-```
-
-Both functions describe a particle travelling at the same constant velocity of $1\,\text{m/s}$, since differentiating either function gives $v(t)=1$. However, their initial positions are different. For the first function, the particle starts at position 2 metres and reaches position 5 metres after 3 seconds. For the second function, it starts at position 10 metres and reaches position 13 metres after the same duration.
-
-<div align='center'>
-    <img src='./images/27.png' width=600>
-</div>
-
-Despite their different starting and ending positions, both particles experience exactly the same displacement of 3 metres. We can calculate this displacement by integrating their common velocity function,
-
-```math
-\begin{aligned}
-\Delta s&=\int_0^3 v(t)\,dt\\
-&=\int_0^3 1\,dt\\
-&=[t]_0^3\\
-&=3-0\\
-&=3\,\text{m}
-\end{aligned}
-```
-
-This demonstrates that the definite integral determines the difference between the endpoint positions, but does not independently determine what those positions are. The reason becomes clear when we consider the arbitrary constant,
-
-```math
-\begin{aligned}
-\Delta s&=s(3)-s(0)\\
-&=(3+C)-(0+C)\\
-&=3
-\end{aligned}
-```
-
-Regardless of the value of $C$, the displacement remains 3 metres because the constant cancels when we subtract the initial position from the final position. Therefore, integration allows us to determine how much a particle has displaced over an interval, even when its absolute starting position is unknown. To determine its actual position, we need additional information, such as its initial position at a known time.
-
-<div align='center'>
-    <h1> Area Representation  </h1>
-</div>
-
-The concept of integration is not fundamentally about computing areas. Area is simply the first geometric application through which the subject is introduced. More generally, integration describes the accumulation of many infinitesimal contributions into a single total quantity. The quantity being accumulated depends entirely on the meaning of the function being integrated. This interpretation becomes particularly clear when considering physical units.
-
-Suppose a graph represents velocity as a function of time. The vertical axis has units of $\frac{m}{s}$, while the horizontal axis has units of $s$. Each rectangle in a Riemann sum has area,
-
-```math
-(\text{height})(\text{width}) = \frac{m}{s}s = m
-```
-
-The numerical value of a rectangle approximates how far an object travels during that short interval of time. Summing the areas of all rectangles therefore approximates total distance travelled over the interval. As the rectangle becomes thinner, this approximation converges to the exact accumulated distance. Thus, integration naturally combines countless infinitesimal changes in position into a single total displacement.
-
-Suppose the velocity of an object is
-
-```math
-v(x) = 2x
-```
-
-Each infinitesimal contribution to displacement is
-
-```math
-v(x) dx
-```
-
-Accumulating these contributions from $a$ to $b$ gives
-
-```math
-\int^b_a 2x dx
-```
-
-According to the Fundamental Theorem of Calculus
-
-```math
-\int^b_a 2x \ dx = F(b) - F(a) = [x^2]^b_a = b^2 - a^2
-```
-
-Notice what has happened. The left-hand side expresses displacement as the accumulation of infinitely many infinitesimal pieces of distance. The right-hand side computes precisely the same quantity without ever constructing those pieces explicitly. The theorem therefore does not redefine the integral, it reveals that the accumulated quantity defined through Riemann sums is exactly equal to the change in an antiderivative evaluated at the endpoints.
-
-The same principle applies regardless of the physical quantity involved. Integrating,
-
-- Acceleration $\left( \frac{m}{s^2} \right)$ with respect to time $s$ produces velocity $\left( \frac{m}{s} \right)$
-
-- Power $\left( \frac{J}{s} \right)$ with respect to time produces energy ($J$)
-
-- Density $\left( \frac{kg}{m^3} \right)$ with respect to volume $\left( m^3 \right)$ produces mass $(kg)$.
-
-In every case, integration accumulates a quantity measured "per unit" of the independent variable into the corresponding total quantity. Area under a curve is therefore not the defining intuition behind integration, but rather one particular instance of a much broader principle of accumulation.
 
 <div align='center'>
     <h1> Limits of the Fundamental Theorem of Calculus </h1>
